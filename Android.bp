@@ -46,6 +46,10 @@ android_library {
 
     libs: [
         "codelinaro.bike",
+        "telephony-common",
+        "ims-common",
+        "telephony-ext",
+        "extphonelib",
     ],
 
     manifest: "AndroidManifest.xml",
