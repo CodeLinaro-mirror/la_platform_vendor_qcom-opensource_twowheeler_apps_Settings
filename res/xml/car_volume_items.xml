@@ -14,11 +14,17 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 
 <!--
   Defines all possible items on car volume settings UI, keyed by usage.
 
-  This enables the CarSettings UI to associate VolumeGroups surfaced by
+  This enables the BikeSettings UI to associate VolumeGroups surfaced by
   CarAudioManager.getVolumeGroupCount with renderable assets (ie: title, icon)
   for presentation.
 

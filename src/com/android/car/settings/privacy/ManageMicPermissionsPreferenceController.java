@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.privacy;
 
 import android.Manifest;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.hardware.SensorPrivacyManager;
@@ -58,7 +64,7 @@ public class ManageMicPermissionsPreferenceController extends
             (sensor, enabled) -> refreshUi();
 
     public ManageMicPermissionsPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
                 SensorPrivacyManager.getInstance(context),
                 context.getSystemService(UserManager.class));
@@ -66,7 +72,7 @@ public class ManageMicPermissionsPreferenceController extends
 
     @VisibleForTesting
     ManageMicPermissionsPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions,
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions,
             SensorPrivacyManager sensorPrivacyManager, UserManager userManager) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mSensorPrivacyManager = sensorPrivacyManager;

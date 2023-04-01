@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.system;
 
 import android.bluetooth.BluetoothAdapter;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.content.pm.PackageManager;
 
@@ -34,14 +40,14 @@ public class BluetoothMacAddressPreferenceController extends
     private BluetoothAdapter mBluetoothAdapter;
 
     public BluetoothMacAddressPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
                 BluetoothAdapter.getDefaultAdapter());
     }
 
     @VisibleForTesting
     BluetoothMacAddressPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions,
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions,
             BluetoothAdapter bluetoothAdapter) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mBluetoothAdapter = bluetoothAdapter;

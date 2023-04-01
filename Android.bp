@@ -17,7 +17,7 @@ package {
 }
 
 android_library {
-    name: "CarSettings-core",
+    name: "BikeSettings-core",
     platform_apis: true,
     defaults: [
         "SettingsLibDefaults",
@@ -32,20 +32,20 @@ android_library {
         "androidx.preference_preference",
         "androidx-constraintlayout_constraintlayout",
         "androidx.test.core",
-        "car-apps-common",
+        "bike-apps-common",
         "car-setup-wizard-lib-utils",
         "SettingsLib",
         "SettingsLib-search",
-        "android.car.userlib",
+        "codelinaro.bike.userlib",
         "androidx-constraintlayout_constraintlayout-solver",
         "jsr305",
-        "car-ui-lib",
+        "bike-ui-lib",
         "car-admin-ui-lib",
-        "car-qc-lib",
+        "bike-qc-lib",
     ],
 
     libs: [
-        "android.car",
+        "codelinaro.bike",
     ],
 
     manifest: "AndroidManifest.xml",
@@ -53,12 +53,12 @@ android_library {
 }
 
 android_app {
-    name: "CarSettings",
+    name: "BikeSettings",
     overrides: ["Settings"],
     platform_apis: true,
 
     static_libs: [
-        "CarSettings-core",
+        "BikeSettings-core",
     ],
 
     certificate: "platform",
@@ -76,124 +76,6 @@ android_app {
     required: ["allowed_privapp_com.android.car.settings"],
 
     dxflags: ["--multi-dex"],
-
-    product_variables: {
-        pdk: {
-            enabled: false,
-        },
-    },
-}
-
-// Duplicate of CarSettings which includes testing only resources for Robolectric
-android_app {
-    name: "CarSettingsForTesting",
-    platform_apis: true,
-    defaults: [
-        "SettingsLibDefaults",
-        "SettingsLib-search-defaults",
-    ],
-
-    srcs: ["src/**/*.java"],
-
-    libs: [
-        "android.car",
-    ],
-
-    static_libs: [
-        "androidx.lifecycle_lifecycle-common-java8",
-        "androidx.lifecycle_lifecycle-extensions",
-        "androidx.preference_preference",
-        "androidx-constraintlayout_constraintlayout",
-        "androidx.test.core",
-        "car-apps-common",
-        "car-setup-wizard-lib-utils",
-        "SettingsLib",
-        "SettingsLib-search",
-        "android.car.userlib",
-        "androidx-constraintlayout_constraintlayout-solver",
-        "jsr305",
-        "car-ui-lib-testing-support",
-        "car-admin-ui-lib",
-        "car-qc-lib",
-    ],
-
-    // Testing only resources must be applied last so they take precedence.
-    resource_dirs: [
-        "res",
-        "tests/robotests/res",
-    ],
-
-    certificate: "platform",
-
-    optimize: {
-        enabled: false,
-    },
-
-    privileged: true,
-
-    dex_preopt: {
-        enabled: false,
-    },
-
-    dxflags: ["--multi-dex"],
-
-    product_variables: {
-        pdk: {
-            enabled: false,
-        },
-    },
-}
-
-android_library {
-    name: "CarSettingsForUnitTesting",
-    platform_apis: true,
-    defaults: [
-        "SettingsLibDefaults",
-        "SettingsLib-search-defaults",
-    ],
-
-    manifest: "tests/unit/AndroidManifest.xml",
-
-    srcs: ["src/**/*.java"],
-
-    libs: [
-        "android.car",
-    ],
-
-    static_libs: [
-        "androidx.lifecycle_lifecycle-common-java8",
-        "androidx.lifecycle_lifecycle-extensions",
-        "androidx.preference_preference",
-        "androidx-constraintlayout_constraintlayout",
-        "car-apps-common",
-        "car-setup-wizard-lib-utils",
-        "SettingsLib",
-        "SettingsLib-search",
-        "android.car.userlib",
-        "androidx-constraintlayout_constraintlayout-solver",
-        "jsr305",
-        "car-ui-lib-testing-support",
-        "car-admin-ui-lib",
-        "car-qc-lib",
-    ],
-
-    // Testing only resources must be applied last so they take precedence.
-    resource_dirs: [
-        "res",
-        "tests/unit/res",
-    ],
-
-    optimize: {
-        enabled: false,
-    },
-
-    dex_preopt: {
-        enabled: false,
-    },
-
-    dxflags: ["--multi-dex"],
-
-    aaptflags: ["--extra-packages com.android.car.settings"],
 
     product_variables: {
         pdk: {

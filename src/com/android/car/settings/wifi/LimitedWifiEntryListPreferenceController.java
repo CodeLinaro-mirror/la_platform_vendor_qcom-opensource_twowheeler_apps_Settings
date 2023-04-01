@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.wifi;
 
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
@@ -32,12 +38,12 @@ import java.util.List;
  * Renders a list of no more than a specified number of {@link WifiEntry} as a list of preferences.
  */
 public class LimitedWifiEntryListPreferenceController extends WifiEntryListPreferenceController
-        implements CarUxRestrictionsManager.OnUxRestrictionsChangedListener {
+        implements BikeUxRestrictionsManager.OnUxRestrictionsChangedListener {
 
     private int mMaxWifiEntryCount;
 
     public LimitedWifiEntryListPreferenceController(@NonNull Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mMaxWifiEntryCount = getContext().getResources().getInteger(
                 R.integer.limited_wifi_entry_list_count);

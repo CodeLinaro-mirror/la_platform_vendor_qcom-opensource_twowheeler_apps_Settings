@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.qc;
 
@@ -22,13 +28,13 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 
-import com.android.car.qc.QCItem;
+import org.codelinaro.bike.qc.QCItem;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 
 /**
- * Base class for QCItems provided by CarSettings.
+ * Base class for QCItems provided by BikeSettings.
  */
 public abstract class SettingsQCItem {
 

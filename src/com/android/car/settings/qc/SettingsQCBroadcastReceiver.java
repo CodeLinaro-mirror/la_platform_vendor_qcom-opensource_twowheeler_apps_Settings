@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.qc;
 
@@ -24,7 +30,7 @@ import android.net.Uri;
 import androidx.annotation.VisibleForTesting;
 
 /**
- * Responds to actions performed by Quick Controls provided by CarSettings and notifies of
+ * Responds to actions performed by Quick Controls provided by BikeSettings and notifies of
  * any changes.
  */
 public class SettingsQCBroadcastReceiver extends BroadcastReceiver {

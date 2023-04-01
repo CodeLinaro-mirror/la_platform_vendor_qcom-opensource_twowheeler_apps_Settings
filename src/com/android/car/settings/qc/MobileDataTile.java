@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.qc;
 
-import static com.android.car.qc.QCItem.QC_ACTION_TOGGLE_STATE;
+import static org.codelinaro.bike.qc.QCItem.QC_ACTION_TOGGLE_STATE;
 import static com.android.car.settings.qc.QCUtils.getActionDisabledDialogIntent;
 import static com.android.car.settings.qc.SettingsQCRegistry.MOBILE_DATA_TILE_URI;
 
@@ -30,8 +36,8 @@ import android.text.TextUtils;
 
 import androidx.annotation.VisibleForTesting;
 
-import com.android.car.qc.QCItem;
-import com.android.car.qc.QCTile;
+import org.codelinaro.bike.qc.QCItem;
+import org.codelinaro.bike.qc.QCTile;
 import com.android.car.settings.R;
 import com.android.car.settings.enterprise.EnterpriseUtils;
 import com.android.settingslib.net.DataUsageController;

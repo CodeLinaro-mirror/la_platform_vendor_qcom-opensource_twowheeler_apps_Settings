@@ -13,13 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.common;
 
 import static com.android.car.settings.common.BaseCarSettingsActivity.META_DATA_KEY_SINGLE_PANE;
 
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
 import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -32,9 +38,9 @@ import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 
 import com.android.car.settings.R;
-import com.android.car.ui.toolbar.MenuItem;
-import com.android.car.ui.toolbar.NavButtonMode;
-import com.android.car.ui.toolbar.ToolbarController;
+import org.codelinaro.bike.ui.toolbar.MenuItem;
+import org.codelinaro.bike.ui.toolbar.NavButtonMode;
+import org.codelinaro.bike.ui.toolbar.ToolbarController;
 
 import java.util.List;
 
@@ -42,7 +48,7 @@ import java.util.List;
  * Base fragment for setting activity.
  */
 public abstract class BaseFragment extends Fragment implements
-        CarUxRestrictionsManager.OnUxRestrictionsChangedListener {
+        BikeUxRestrictionsManager.OnUxRestrictionsChangedListener {
 
     /**
      * Return the {@link FragmentHost}.
@@ -55,20 +61,20 @@ public abstract class BaseFragment extends Fragment implements
      * Assume The activity holds this fragment also implements the UxRestrictionsProvider.
      * This function should be called after onAttach()
      */
-    protected final CarUxRestrictions getCurrentRestrictions() {
+    protected final BikeUxRestrictions getCurrentRestrictions() {
         return ((UxRestrictionsProvider) getActivity()).getCarUxRestrictions();
     }
 
     /**
-     * Checks if this fragment can be shown or not given the CarUxRestrictions. Default to
+     * Checks if this fragment can be shown or not given the BikeUxRestrictions. Default to
      * {@code false} if UX_RESTRICTIONS_NO_SETUP is set.
      */
-    protected boolean canBeShown(@NonNull CarUxRestrictions carUxRestrictions) {
+    protected boolean canBeShown(@NonNull BikeUxRestrictions carUxRestrictions) {
         return !CarUxRestrictionsHelper.isNoSetup(carUxRestrictions);
     }
 
     @Override
-    public void onUxRestrictionsChanged(CarUxRestrictions restrictionInfo) {
+    public void onUxRestrictionsChanged(BikeUxRestrictions restrictionInfo) {
     }
 
     /**

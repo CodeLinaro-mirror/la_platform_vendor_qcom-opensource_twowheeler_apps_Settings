@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.common;
 
@@ -25,7 +31,7 @@ import static com.android.settingslib.drawer.TileUtils.META_DATA_PREFERENCE_SUMM
 import static com.android.settingslib.drawer.TileUtils.META_DATA_PREFERENCE_TITLE;
 import static com.android.settingslib.drawer.TileUtils.META_DATA_PREFERENCE_TITLE_URI;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.IContentProvider;
@@ -92,7 +98,7 @@ public class ExtraSettingsPreferenceController extends PreferenceController<Pref
     List<DynamicDataObserver> mObservers = new ArrayList<>();
 
     public ExtraSettingsPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions restrictionInfo) {
+            FragmentController fragmentController, BikeUxRestrictions restrictionInfo) {
         super(context, preferenceKey, fragmentController, restrictionInfo);
         mContext = context;
         mContentResolver = context.getContentResolver();
@@ -110,7 +116,7 @@ public class ExtraSettingsPreferenceController extends PreferenceController<Pref
     }
 
     @Override
-    protected void onApplyUxRestrictions(CarUxRestrictions uxRestrictions) {
+    protected void onApplyUxRestrictions(BikeUxRestrictions uxRestrictions) {
         // If preference intents into an activity that's not distraction optimized, disable the
         // preference. This will override the UXRE flags config_ignore_ux_restrictions and
         // config_always_ignore_ux_restrictions because navigating to these non distraction

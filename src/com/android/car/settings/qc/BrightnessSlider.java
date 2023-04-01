@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.qc;
 
-import static com.android.car.qc.QCItem.QC_ACTION_SLIDER_VALUE;
+import static org.codelinaro.bike.qc.QCItem.QC_ACTION_SLIDER_VALUE;
 import static com.android.car.settings.qc.QCUtils.getActionDisabledDialogIntent;
 import static com.android.car.settings.qc.SettingsQCRegistry.BRIGHTNESS_SLIDER_URI;
 import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MAX;
@@ -31,10 +37,10 @@ import android.os.UserHandle;
 import android.os.UserManager;
 import android.provider.Settings;
 
-import com.android.car.qc.QCItem;
-import com.android.car.qc.QCList;
-import com.android.car.qc.QCRow;
-import com.android.car.qc.QCSlider;
+import org.codelinaro.bike.qc.QCItem;
+import org.codelinaro.bike.qc.QCList;
+import org.codelinaro.bike.qc.QCRow;
+import org.codelinaro.bike.qc.QCSlider;
 import com.android.car.settings.R;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.enterprise.EnterpriseUtils;

@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.applications.defaultapps;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.os.UserHandle;
 import android.text.TextUtils;
@@ -29,7 +35,7 @@ import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.GroupSelectionPreferenceController;
 import com.android.car.settings.common.Logger;
-import com.android.car.ui.preference.CarUiRadioButtonPreference;
+import org.codelinaro.bike.ui.preference.CarUiRadioButtonPreference;
 import com.android.settingslib.applications.DefaultAppInfo;
 
 import java.util.ArrayList;
@@ -52,7 +58,7 @@ public abstract class DefaultAppsPickerBasePreferenceController extends
     };
 
     public DefaultAppsPickerBasePreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
     }
 

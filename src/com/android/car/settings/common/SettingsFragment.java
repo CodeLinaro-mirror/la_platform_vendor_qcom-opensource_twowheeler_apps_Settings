@@ -13,13 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.common;
 
 import static com.android.car.settings.common.BaseCarSettingsActivity.META_DATA_KEY_SINGLE_PANE;
 
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
@@ -44,12 +50,12 @@ import androidx.preference.PreferenceScreen;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.car.settings.R;
-import com.android.car.ui.baselayout.Insets;
-import com.android.car.ui.preference.PreferenceFragment;
-import com.android.car.ui.recyclerview.CarUiRecyclerView;
-import com.android.car.ui.toolbar.MenuItem;
-import com.android.car.ui.toolbar.NavButtonMode;
-import com.android.car.ui.toolbar.ToolbarController;
+import org.codelinaro.bike.ui.baselayout.Insets;
+import org.codelinaro.bike.ui.preference.PreferenceFragment;
+import org.codelinaro.bike.ui.recyclerview.CarUiRecyclerView;
+import org.codelinaro.bike.ui.toolbar.MenuItem;
+import org.codelinaro.bike.ui.toolbar.NavButtonMode;
+import org.codelinaro.bike.ui.toolbar.ToolbarController;
 import com.android.car.ui.utils.ViewUtils;
 import com.android.settingslib.search.Indexable;
 
@@ -71,7 +77,7 @@ import java.util.Map;
  * controllers.
  */
 public abstract class SettingsFragment extends PreferenceFragment implements
-        CarUxRestrictionsManager.OnUxRestrictionsChangedListener, FragmentController, Indexable {
+        BikeUxRestrictionsManager.OnUxRestrictionsChangedListener, FragmentController, Indexable {
 
     @VisibleForTesting
     static final String DIALOG_FRAGMENT_TAG =
@@ -85,7 +91,7 @@ public abstract class SettingsFragment extends PreferenceFragment implements
     private final SparseArray<ActivityResultCallback> mActivityResultCallbackMap =
             new SparseArray<>();
 
-    private CarUxRestrictions mUxRestrictions;
+    private BikeUxRestrictions mUxRestrictions;
     private HighlightablePreferenceGroupAdapter mAdapter;
     private int mCurrentRequestIndex = 0;
 
@@ -269,10 +275,10 @@ public abstract class SettingsFragment extends PreferenceFragment implements
     }
 
     /**
-     * Notifies {@link PreferenceController} instances of changes to {@link CarUxRestrictions}.
+     * Notifies {@link PreferenceController} instances of changes to {@link BikeUxRestrictions}.
      */
     @Override
-    public void onUxRestrictionsChanged(CarUxRestrictions uxRestrictions) {
+    public void onUxRestrictionsChanged(BikeUxRestrictions uxRestrictions) {
         if (!uxRestrictions.isSameRestrictions(mUxRestrictions)) {
             mUxRestrictions = uxRestrictions;
             for (PreferenceController controller : mPreferenceControllers) {

@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.wifi;
 
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
 import android.content.Context;
 import android.net.wifi.WifiConfiguration;
 import android.net.wifi.WifiManager;
@@ -41,7 +47,7 @@ import java.util.List;
  */
 public class WifiEntryListPreferenceController extends
         WifiBasePreferenceController<PreferenceGroup> implements
-        CarUxRestrictionsManager.OnUxRestrictionsChangedListener {
+        BikeUxRestrictionsManager.OnUxRestrictionsChangedListener {
     private static final Logger LOG = new Logger(WifiEntryListPreferenceController.class);
     private final WifiManager.ActionListener mConnectionListener =
             new WifiManager.ActionListener() {
@@ -78,7 +84,7 @@ public class WifiEntryListPreferenceController extends
     private List<WifiEntry> mWifiEntries = new ArrayList<>();
 
     public WifiEntryListPreferenceController(@NonNull Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
     }
 
@@ -112,7 +118,7 @@ public class WifiEntryListPreferenceController extends
     }
 
     @Override
-    protected void onApplyUxRestrictions(CarUxRestrictions uxRestrictions) {
+    protected void onApplyUxRestrictions(BikeUxRestrictions uxRestrictions) {
         // Since the list dynamically changes based on the UX restrictions, we enable this fragment
         // regardless of the restriction. Intentional no-op.
     }

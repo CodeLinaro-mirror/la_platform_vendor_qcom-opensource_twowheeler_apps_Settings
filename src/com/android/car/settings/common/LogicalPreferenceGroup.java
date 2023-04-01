@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.common;
 
@@ -24,8 +30,8 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 
 import com.android.car.ui.R;
-import com.android.car.ui.preference.CarUiEditTextPreference;
-import com.android.car.ui.preference.CarUiPreference;
+import org.codelinaro.bike.ui.preference.CarUiEditTextPreference;
+import org.codelinaro.bike.ui.preference.CarUiPreference;
 
 /**
  * {@link PreferenceGroup} which does not display a title, icon, or summary. This allows for

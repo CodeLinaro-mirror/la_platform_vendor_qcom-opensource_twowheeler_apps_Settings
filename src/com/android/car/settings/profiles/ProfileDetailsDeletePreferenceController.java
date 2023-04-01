@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.profiles;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.content.pm.UserInfo;
 import android.os.UserManager;
@@ -25,7 +31,7 @@ import androidx.annotation.VisibleForTesting;
 
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
-import com.android.car.ui.preference.CarUiPreference;
+import org.codelinaro.bike.ui.preference.CarUiPreference;
 
 /**
  * Controller that displays the preference for letting the user delete the current profile
@@ -40,7 +46,7 @@ public class ProfileDetailsDeletePreferenceController
     private final RemoveProfileHandler mRemoveProfileHandler;
 
     public ProfileDetailsDeletePreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
                 ProfileHelper.getInstance(context),
                 new RemoveProfileHandler(context, ProfileHelper.getInstance(context),
@@ -50,7 +56,7 @@ public class ProfileDetailsDeletePreferenceController
     @VisibleForTesting
     ProfileDetailsDeletePreferenceController(Context context,
             String preferenceKey, FragmentController fragmentController,
-            CarUxRestrictions uxRestrictions, ProfileHelper profileHelper,
+            BikeUxRestrictions uxRestrictions, ProfileHelper profileHelper,
             RemoveProfileHandler removeProfileHandler) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mProfileHelper = profileHelper;

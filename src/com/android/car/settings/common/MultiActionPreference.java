@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.common;
 
-import static com.android.car.ui.utils.CarUiUtils.requireViewByRefId;
+import static org.codelinaro.bike.ui.utils.CarUiUtils.requireViewByRefId;
 
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -29,7 +35,7 @@ import androidx.annotation.Nullable;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.car.settings.R;
-import com.android.car.ui.preference.CarUiPreference;
+import org.codelinaro.bike.ui.preference.CarUiPreference;
 
 /**
  * A class for preferences that have a main click action along with up to three other actions.

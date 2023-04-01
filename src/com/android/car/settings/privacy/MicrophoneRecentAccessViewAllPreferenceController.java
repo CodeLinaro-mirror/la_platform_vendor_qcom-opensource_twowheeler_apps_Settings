@@ -13,17 +13,23 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.privacy;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.LogicalPreferenceGroup;
 import com.android.car.settings.common.PreferenceController;
-import com.android.car.ui.preference.CarUiPreference;
+import org.codelinaro.bike.ui.preference.CarUiPreference;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.settingslib.applications.RecentAppOpsAccess;
 
@@ -39,14 +45,14 @@ public class MicrophoneRecentAccessViewAllPreferenceController extends
     private boolean mShowSystem = false;
 
     public MicrophoneRecentAccessViewAllPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mRecentMicrophoneAccesses = RecentAppOpsAccess.createForMicrophone(context);
     }
 
     @VisibleForTesting
     MicrophoneRecentAccessViewAllPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions,
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions,
             RecentAppOpsAccess recentMicrophoneAccesses) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mRecentMicrophoneAccesses = recentMicrophoneAccesses;

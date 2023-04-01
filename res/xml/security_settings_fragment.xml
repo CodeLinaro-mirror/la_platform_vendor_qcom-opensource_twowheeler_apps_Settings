@@ -14,6 +14,12 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -25,7 +31,7 @@
         android:key="@string/pk_choose_lock_type"
         android:title="@string/security_profile_lock_title"
         settings:controller="com.android.car.settings.security.ChooseLockTypePreferenceController"/>
-    <com.android.car.ui.preference.CarUiPreference
+    <org.codelinaro.bike.ui.preference.CarUiPreference
         android:key="@string/pk_credentials_reset"
         android:summary="@string/credentials_reset_summary"
         android:title="@string/credentials_reset"
@@ -34,7 +40,7 @@
         <intent
             android:action="com.android.credentials.RESET"
             android:targetPackage="com.android.car.settings"/>
-    </com.android.car.ui.preference.CarUiPreference>
+    </org.codelinaro.bike.ui.preference.CarUiPreference>
     <com.android.car.settings.common.LogicalPreferenceGroup
         android:key="@string/pk_system_extra_settings"
         settings:controller="com.android.car.settings.common.ExtraSettingsPreferenceController">

@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.privacy;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.hardware.SensorPrivacyManager;
 
@@ -25,7 +31,7 @@ import androidx.preference.PreferenceCategory;
 import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
-import com.android.car.ui.preference.CarUiPreference;
+import org.codelinaro.bike.ui.preference.CarUiPreference;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.settingslib.applications.RecentAppOpsAccess;
 
@@ -49,7 +55,7 @@ public class MicrophoneRecentAccessesPreferenceController extends
     private final int mRecentAppsMaxCount;
 
     public MicrophoneRecentAccessesPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
                 RecentAppOpsAccess.createForMicrophone(context),
                 context.getResources()
@@ -59,7 +65,7 @@ public class MicrophoneRecentAccessesPreferenceController extends
 
     @VisibleForTesting
     MicrophoneRecentAccessesPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions,
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions,
             RecentAppOpsAccess recentMicrophoneAccesses, int recentAppsMaxCount,
             SensorPrivacyManager sensorPrivacyManager) {
         super(context, preferenceKey, fragmentController, uxRestrictions);

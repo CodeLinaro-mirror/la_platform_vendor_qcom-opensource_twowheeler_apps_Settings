@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.common;
 
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager.OnUxRestrictionsChangedListener;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager.OnUxRestrictionsChangedListener;
 import android.content.Context;
 import android.widget.Toast;
 
@@ -30,8 +36,8 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 
 import com.android.car.settings.R;
-import com.android.car.ui.preference.ClickableWhileDisabledPreference;
-import com.android.car.ui.preference.UxRestrictablePreference;
+import org.codelinaro.bike.ui.preference.ClickableWhileDisabledPreference;
+import org.codelinaro.bike.ui.preference.UxRestrictablePreference;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -47,7 +53,7 @@ import java.util.function.Consumer;
  * <p>Controllers are responsible for populating and modifying the presentation of an associated
  * preference while responding to changes in system state. This is enabled via {@link
  * SettingsFragment} which registers controllers as observers on its lifecycle and dispatches
- * {@link CarUxRestrictions} change events to the controllers via the {@link
+ * {@link BikeUxRestrictions} change events to the controllers via the {@link
  * OnUxRestrictionsChangedListener} interface.
  *
  * <p>Controllers should be instantiated from XML. To do so, define a preference and include the
@@ -82,7 +88,7 @@ import java.util.function.Consumer;
  * <li>{@link #onStopInternal()}
  * <li>{@link #onDestroyInternal()}
  * <li>{@link #updateState(Preference)}
- * <li>{@link #onApplyUxRestrictions(CarUxRestrictions)}
+ * <li>{@link #onApplyUxRestrictions(BikeUxRestrictions)}
  * <li>{@link #handlePreferenceChanged(Preference, Object)}
  * <li>{@link #handlePreferenceClicked(Preference)}
  * </ul>
@@ -148,7 +154,7 @@ public abstract class PreferenceController<V extends Preference> implements
     private final FragmentController mFragmentController;
     private final String mRestrictedWhileDrivingMessage;
 
-    private CarUxRestrictions mUxRestrictions;
+    private BikeUxRestrictions mUxRestrictions;
     private V mPreference;
     private boolean mIsCreated;
     private boolean mIsStarted;
@@ -158,7 +164,7 @@ public abstract class PreferenceController<V extends Preference> implements
      * {@link SettingsFragment#use(Class, int)}.
      */
     public PreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         mContext = context;
         mPreferenceKey = preferenceKey;
         mFragmentController = fragmentController;
@@ -194,10 +200,10 @@ public abstract class PreferenceController<V extends Preference> implements
     }
 
     /**
-     * Returns the current {@link CarUxRestrictions} applied to the controller. Subclasses may use
+     * Returns the current {@link BikeUxRestrictions} applied to the controller. Subclasses may use
      * this to limit which content is displayed in the associated preference. May be called anytime.
      */
-    protected final CarUxRestrictions getUxRestrictions() {
+    protected final BikeUxRestrictions getUxRestrictions() {
         return mUxRestrictions;
     }
 
@@ -235,7 +241,7 @@ public abstract class PreferenceController<V extends Preference> implements
      * the UI will refresh once created.
      */
     @Override
-    public final void onUxRestrictionsChanged(CarUxRestrictions uxRestrictions) {
+    public final void onUxRestrictionsChanged(BikeUxRestrictions uxRestrictions) {
         mUxRestrictions = uxRestrictions;
         refreshUi();
     }
@@ -243,7 +249,7 @@ public abstract class PreferenceController<V extends Preference> implements
     /**
      * Updates the preference presentation based on its {@link #getAvailabilityStatus()} status. If
      * the controller is available, the associated preference is shown and a call to {@link
-     * #updateState(Preference)} and {@link #onApplyUxRestrictions(CarUxRestrictions)} are
+     * #updateState(Preference)} and {@link #onApplyUxRestrictions(BikeUxRestrictions)} are
      * dispatched to allow the controller to modify the presentation for the current state. If the
      * controller is not available, the associated preference is hidden from the screen. This is a
      * no-op if the controller is not yet created.
@@ -453,11 +459,11 @@ public abstract class PreferenceController<V extends Preference> implements
     /**
      * Updates the preference enabled status given the {@code restrictionInfo}. This will be called
      * before the controller lifecycle begins and on refresh events. The preference is disabled by
-     * default when {@link CarUxRestrictions#UX_RESTRICTIONS_NO_SETUP} is set in {@code
+     * default when {@link BikeUxRestrictions#UX_RESTRICTIONS_NO_SETUP} is set in {@code
      * uxRestrictions}. Subclasses may override this method to modify enabled state based on
      * additional driving restrictions.
      */
-    protected void onApplyUxRestrictions(CarUxRestrictions uxRestrictions) {
+    protected void onApplyUxRestrictions(BikeUxRestrictions uxRestrictions) {
         boolean restrict = shouldApplyUxRestrictions(uxRestrictions);
 
         restrictPreference(mPreference, restrict);
@@ -474,7 +480,7 @@ public abstract class PreferenceController<V extends Preference> implements
      *
      * @return true if {@code uxRestrictions} should be applied and false otherwise.
      */
-    protected boolean shouldApplyUxRestrictions(CarUxRestrictions uxRestrictions) {
+    protected boolean shouldApplyUxRestrictions(BikeUxRestrictions uxRestrictions) {
         return !isUxRestrictionsIgnored(mAlwaysIgnoreUxRestrictions,
                 mPreferencesIgnoringUxRestrictions)
                 && CarUxRestrictionsHelper.isNoSetup(uxRestrictions)

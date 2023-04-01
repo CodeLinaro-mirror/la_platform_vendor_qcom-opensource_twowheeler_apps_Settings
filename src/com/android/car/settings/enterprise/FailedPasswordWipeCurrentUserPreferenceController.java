@@ -13,9 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 package com.android.car.settings.enterprise;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 
 import androidx.annotation.VisibleForTesting;
@@ -32,13 +38,13 @@ public final class FailedPasswordWipeCurrentUserPreferenceController
         extends BaseEnterprisePrivacyPreferenceController<Preference> {
 
     public FailedPasswordWipeCurrentUserPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
     }
 
     @VisibleForTesting
     FailedPasswordWipeCurrentUserPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions,
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions,
             EnterprisePrivacyFeatureProvider enterprisePrivacyFeatureProvider) {
         super(context, preferenceKey, fragmentController, uxRestrictions,
                 enterprisePrivacyFeatureProvider, /* applicationFeatureProvider= */ null);

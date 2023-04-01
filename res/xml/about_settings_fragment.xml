@@ -14,33 +14,39 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/about_settings"
     android:key="@string/psk_about_settings">
-    <com.android.car.ui.preference.CarUiPreference
+    <org.codelinaro.bike.ui.preference.CarUiPreference
         android:fragment="com.android.car.settings.system.HardwareInfoFragment"
         android:key="@string/pk_hardware_info"
         android:title="@string/hardware_info"
         settings:controller="com.android.car.settings.system.HardwareInfoPreferenceController"/>
-    <com.android.car.ui.preference.CarUiPreference
+    <org.codelinaro.bike.ui.preference.CarUiPreference
         android:key="@string/pk_firmware_version"
         android:title="@string/firmware_version"
         settings:controller="com.android.car.settings.system.FirmwareVersionPreferenceController"
         settings:showChevron="false"/>
-    <com.android.car.ui.preference.CarUiPreference
+    <org.codelinaro.bike.ui.preference.CarUiPreference
         android:key="@string/pk_security_patch"
         android:title="@string/security_patch"
         settings:controller="com.android.car.settings.system.SecurityPatchPreferenceController"
         settings:showChevron="false"/>
-    <com.android.car.ui.preference.CarUiPreference
+    <org.codelinaro.bike.ui.preference.CarUiPreference
         android:key="@string/pk_kernel_version"
         android:title="@string/kernel_version"
         settings:controller="com.android.car.settings.system.KernelVersionPreferenceController"
         settings:showChevron="false"/>
-    <com.android.car.ui.preference.CarUiPreference
+    <org.codelinaro.bike.ui.preference.CarUiPreference
         android:key="@string/pk_build_number"
         android:title="@string/build_number"
         settings:controller="com.android.car.settings.system.BuildNumberPreferenceController"
@@ -51,7 +57,7 @@
         settings:controller="com.android.car.settings.system.RegulatoryInfoPreferenceController">
         <intent android:action="android.settings.SHOW_REGULATORY_INFO"/>
     </Preference>
-    <com.android.car.ui.preference.CarUiPreference
+    <org.codelinaro.bike.ui.preference.CarUiPreference
         android:key="@string/pk_about_bluetooth_mac_address"
         android:title="@string/bluetooth_mac_address"
         settings:controller="com.android.car.settings.system.BluetoothMacAddressPreferenceController"

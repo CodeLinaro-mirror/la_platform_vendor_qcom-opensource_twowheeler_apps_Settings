@@ -13,13 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.units;
 
-import android.car.Car;
-import android.car.VehiclePropertyIds;
-import android.car.VehicleUnit;
-import android.car.hardware.property.CarPropertyManager;
+import codelinaro.bike.Bike;
+import codelinaro.bike.VehiclePropertyIds;
+import codelinaro.bike.VehicleUnit;
+import codelinaro.bike.hardware.property.BikePropertyManager;
 import android.content.Context;
 import android.provider.SearchIndexableResource;
 
@@ -49,7 +55,7 @@ public class UnitsSettingsFragment extends SettingsFragment {
             new CarBaseSearchIndexProvider(R.xml.units_fragment,
                     CarSettingActivities.UnitsSettingsActivity.class) {
 
-                private CarPropertyManager mCarPropertyManager;
+                private BikePropertyManager mCarPropertyManager;
 
                 @Override
                 public List<SearchIndexableResource> getXmlResourcesToIndex(Context context,
@@ -61,9 +67,9 @@ public class UnitsSettingsFragment extends SettingsFragment {
                 public List<SearchIndexableRaw> getRawDataToIndex(Context context,
                         boolean enabled) {
                     List<SearchIndexableRaw> rawData = new ArrayList<>();
-                    Car car = Car.createCar(context);
-                    mCarPropertyManager = (CarPropertyManager) car.getCarManager(
-                            Car.PROPERTY_SERVICE);
+                    Bike car = Bike.createBike(context);
+                    mCarPropertyManager = (BikePropertyManager) car.getCarManager(
+                            Bike.PROPERTY_SERVICE);
                     if (mCarPropertyManager != null) {
                         boolean hasUnits = false;
                         if (isValidVehicleProperty(

@@ -13,12 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.notifications;
 
 import android.app.usage.IUsageStatsManager;
 import android.app.usage.UsageEvents;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.os.RemoteException;
 import android.os.ServiceManager;
@@ -34,7 +40,7 @@ import com.android.car.settings.applications.ApplicationDetailsFragment;
 import com.android.car.settings.applications.ApplicationListItemManager;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
-import com.android.car.ui.preference.CarUiTwoActionSwitchPreference;
+import org.codelinaro.bike.ui.preference.CarUiTwoActionSwitchPreference;
 import com.android.settingslib.applications.ApplicationsState;
 import com.android.settingslib.utils.ThreadUtils;
 
@@ -67,7 +73,7 @@ public class RecentNotificationsAppsPreferenceController extends
     private NotificationsFragment.NotificationSwitchListener mNotificationSwitchListener;
 
     public RecentNotificationsAppsPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mUsageStatsManager = IUsageStatsManager.Stub.asInterface(
                 ServiceManager.getService(Context.USAGE_STATS_SERVICE));

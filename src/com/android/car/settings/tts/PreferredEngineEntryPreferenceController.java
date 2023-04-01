@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.tts;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.content.Intent;
 import android.speech.tts.TextToSpeech;
@@ -27,7 +33,7 @@ import androidx.annotation.VisibleForTesting;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.PreferenceController;
-import com.android.car.ui.preference.CarUiTwoActionIconPreference;
+import org.codelinaro.bike.ui.preference.CarUiTwoActionIconPreference;
 
 /** Business logic to set the summary for the preferred engine entry setting. */
 public class PreferredEngineEntryPreferenceController extends
@@ -37,13 +43,13 @@ public class PreferredEngineEntryPreferenceController extends
     private TtsEngines mEnginesHelper;
 
     public PreferredEngineEntryPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions, new TtsEngines(context));
     }
 
     @VisibleForTesting
     public PreferredEngineEntryPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions,
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions,
             TtsEngines enginesHelper) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mEnginesHelper = enginesHelper;

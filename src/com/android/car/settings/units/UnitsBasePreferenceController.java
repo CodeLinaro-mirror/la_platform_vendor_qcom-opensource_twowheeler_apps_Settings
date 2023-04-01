@@ -13,14 +13,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 
 package com.android.car.settings.units;
 
-import android.car.CarNotConnectedException;
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.hardware.CarPropertyValue;
-import android.car.hardware.property.CarPropertyManager;
+import codelinaro.bike.BikeNotConnectedException;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.hardware.BikePropertyValue;
+import codelinaro.bike.hardware.property.BikePropertyManager;
 import android.content.Context;
 import android.text.BidiFormatter;
 import android.text.TextDirectionHeuristics;
@@ -42,11 +48,11 @@ public abstract class UnitsBasePreferenceController extends PreferenceController
     protected final CarUnitsManager.OnCarServiceListener mOnCarServiceListener =
             new CarUnitsManager.OnCarServiceListener() {
                 @Override
-                public void handleServiceConnected(CarPropertyManager carPropertyManager) {
+                public void handleServiceConnected(BikePropertyManager carPropertyManager) {
                     try {
                         if (carPropertyManager != null) {
                             carPropertyManager.registerCallback(mCarPropertyEventCallback,
-                                    getPropertyId(), CarPropertyManager.SENSOR_RATE_ONCHANGE);
+                                    getPropertyId(), BikePropertyManager.SENSOR_RATE_ONCHANGE);
                         }
                         mSupportedUnits = mCarUnitsManager.getUnitsSupportedByProperty(
                                 getPropertyId());
@@ -61,7 +67,7 @@ public abstract class UnitsBasePreferenceController extends PreferenceController
                         }
 
                         mIsCarUnitsManagerStarted = true;
-                    } catch (CarNotConnectedException e) {
+                    } catch (BikeNotConnectedException e) {
                     }
                 }
 
@@ -72,11 +78,11 @@ public abstract class UnitsBasePreferenceController extends PreferenceController
             };
 
     @VisibleForTesting
-    protected final CarPropertyManager.CarPropertyEventCallback mCarPropertyEventCallback =
-            new CarPropertyManager.CarPropertyEventCallback() {
+    protected final BikePropertyManager.CarPropertyEventCallback mCarPropertyEventCallback =
+            new BikePropertyManager.CarPropertyEventCallback() {
                 @Override
-                public void onChangeEvent(CarPropertyValue value) {
-                    if (value != null && value.getStatus() == CarPropertyValue.STATUS_AVAILABLE) {
+                public void onChangeEvent(BikePropertyValue value) {
+                    if (value != null && value.getStatus() == BikePropertyValue.STATUS_AVAILABLE) {
                         mUnitBeingUsed = UnitsMap.MAP.get(value.getValue());
                         refreshUi();
                     }
@@ -94,7 +100,7 @@ public abstract class UnitsBasePreferenceController extends PreferenceController
     private CarUnitsManager mCarUnitsManager;
 
     public UnitsBasePreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
     }
 
@@ -102,7 +108,7 @@ public abstract class UnitsBasePreferenceController extends PreferenceController
     @CallSuper
     protected void onCreateInternal() {
         super.onCreateInternal();
-        mCarUnitsManager = createCarUnitsManager();
+        mCarUnitsManager = createBikeUnitsManager();
         mCarUnitsManager.registerCarServiceListener(mOnCarServiceListener);
     }
 
@@ -173,7 +179,7 @@ public abstract class UnitsBasePreferenceController extends PreferenceController
     }
 
     @VisibleForTesting
-    CarUnitsManager createCarUnitsManager() {
+    CarUnitsManager createBikeUnitsManager() {
         return new CarUnitsManager(getContext());
     }
 

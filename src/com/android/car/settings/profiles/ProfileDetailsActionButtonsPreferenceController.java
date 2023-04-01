@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.profiles;
 
@@ -22,7 +28,7 @@ import static com.android.car.settings.common.ActionButtonsPreference.ActionButt
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByDpm;
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByUm;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.content.pm.UserInfo;
 import android.os.UserManager;
@@ -67,7 +73,7 @@ public final class ProfileDetailsActionButtonsPreferenceController
             arguments -> {
                 UserInfo profileToMakeAdmin =
                         (UserInfo) arguments.get(ProfilesDialogProvider.KEY_PROFILE_TO_MAKE_ADMIN);
-                android.car.userlib.UserHelper.grantAdminPermissions(getContext(),
+                codelinaro.bike.userlib.UserHelper.grantAdminPermissions(getContext(),
                         profileToMakeAdmin);
                 getFragmentController().goBack();
             };
@@ -76,7 +82,7 @@ public final class ProfileDetailsActionButtonsPreferenceController
 
     public ProfileDetailsActionButtonsPreferenceController(Context context,
             String preferenceKey, FragmentController fragmentController,
-            CarUxRestrictions uxRestrictions) {
+            BikeUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
                 ProfileHelper.getInstance(context), UserManager.get(context),
                 new RemoveProfileHandler(context, ProfileHelper.getInstance(context),
@@ -86,7 +92,7 @@ public final class ProfileDetailsActionButtonsPreferenceController
     @VisibleForTesting
     ProfileDetailsActionButtonsPreferenceController(Context context,
             String preferenceKey, FragmentController fragmentController,
-            CarUxRestrictions uxRestrictions, ProfileHelper profileHelper, UserManager userManager,
+            BikeUxRestrictions uxRestrictions, ProfileHelper profileHelper, UserManager userManager,
             RemoveProfileHandler removeProfileHandler) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mProfileHelper = profileHelper;

@@ -14,6 +14,12 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -31,7 +37,7 @@
         android:key="@string/pk_bluetooth_paired_devices"
         android:title="@string/bluetooth_paired_devices"
         settings:controller="com.android.car.settings.bluetooth.BluetoothBondedDevicesPreferenceController"/>
-    <com.android.car.ui.preference.CarUiPreference
+    <org.codelinaro.bike.ui.preference.CarUiPreference
         android:fragment="com.android.car.settings.bluetooth.BluetoothPairingSelectionFragment"
         android:icon="@drawable/ic_add"
         android:key="@string/pk_bluetooth_pair_new_device"

@@ -13,13 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.common;
 
-import android.car.Car;
-import android.car.hardware.power.CarPowerManager;
-import android.car.hardware.power.CarPowerPolicy;
-import android.car.hardware.power.CarPowerPolicyFilter;
+import codelinaro.bike.Bike;
+import codelinaro.bike.hardware.power.BikePowerManager;
+import codelinaro.bike.hardware.power.BikePowerPolicy;
+import codelinaro.bike.hardware.power.BikePowerPolicyFilter;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
@@ -30,7 +36,7 @@ import java.util.concurrent.Executor;
 /**
  * Listens to power policy change and executes the registered handler.
  *
- * <p>{@link android.car.Car} instance and {@link android.car.hardware.power.CarPowerManager}
+ * <p>{@link android.car.Car} instance and {@link android.car.hardware.power.BikePowerManager}
  * instances are managed internally, so the callers doesn't have to care about creating/destroying
  * them.
  */
@@ -40,15 +46,15 @@ public final class PowerPolicyListener {
 
     private final Executor mExecutor;
     private final PolicyChangeHandler mPolicyChangeHandler;
-    private final CarPowerManager.CarPowerPolicyListener mPolicyListener =
-            new CarPowerManager.CarPowerPolicyListener() {
+    private final BikePowerManager.CarPowerPolicyListener mPolicyListener =
+            new BikePowerManager.CarPowerPolicyListener() {
         @Override
-        public void onPolicyChanged(@NonNull CarPowerPolicy policy) {
+        public void onPolicyChanged(@NonNull BikePowerPolicy policy) {
             mPolicyChangeHandler.handlePolicyChange(policy.isComponentEnabled(mComponent));
         }
     };
-    @Nullable private Car mCar;
-    @Nullable private CarPowerManager mCarPowerManager;
+    @Nullable private Bike mCar;
+    @Nullable private BikePowerManager mCarPowerManager;
     private int mComponent;
 
     /**
@@ -63,14 +69,14 @@ public final class PowerPolicyListener {
         mComponent = component;
         mPolicyChangeHandler = handler;
         mExecutor = context.getMainExecutor();
-        Car.createCar(context, null, Car.CAR_WAIT_TIMEOUT_WAIT_FOREVER,
+        Bike.createBike(context, null, Bike.CAR_WAIT_TIMEOUT_WAIT_FOREVER,
                 (car, ready) -> {
                     if (ready) {
                         LOG.d("Connected to the Car Service");
                         mCar = car;
-                        CarPowerPolicyFilter filter = new CarPowerPolicyFilter.Builder()
+                        BikePowerPolicyFilter filter = new BikePowerPolicyFilter.Builder()
                                 .setComponents(component).build();
-                        mCarPowerManager = (CarPowerManager) mCar.getCarManager(Car.POWER_SERVICE);
+                        mCarPowerManager = (BikePowerManager) mCar.getCarManager(Bike.POWER_SERVICE);
                         if (mCarPowerManager != null) {
                             mCarPowerManager.addPowerPolicyListener(mExecutor, filter,
                                     mPolicyListener);
@@ -84,7 +90,7 @@ public final class PowerPolicyListener {
     }
 
     /**
-     * Unregisters a power policy listener from {@link android.car.hardware.power.CarPowerManager}
+     * Unregisters a power policy listener from {@link android.car.hardware.power.BikePowerManager}
      * and disconnects from {@link android.car.Car}.
      */
     public void release() {
@@ -106,10 +112,10 @@ public final class PowerPolicyListener {
      */
     public void handleCurrentPolicy() {
         if (mCarPowerManager == null) {
-            LOG.w("CarPowerManager is not available");
+            LOG.w("BikePowerManager is not available");
             return;
         }
-        CarPowerPolicy policy = mCarPowerManager.getCurrentPowerPolicy();
+        BikePowerPolicy policy = mCarPowerManager.getCurrentPowerPolicy();
         if (policy != null) {
             mPolicyChangeHandler.handlePolicyChange(policy.isComponentEnabled(mComponent));
         }

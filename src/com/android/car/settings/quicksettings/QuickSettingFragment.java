@@ -13,12 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.quicksettings;
 
 import android.app.Activity;
 import android.app.ActivityManager;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.UserInfo;
@@ -40,9 +46,9 @@ import com.android.car.settings.common.BaseFragment;
 import com.android.car.settings.common.CarSettingActivities;
 import com.android.car.settings.profiles.ProfileIconProvider;
 import com.android.car.settings.profiles.ProfileSwitcherActivity;
-import com.android.car.ui.recyclerview.CarUiRecyclerView;
-import com.android.car.ui.toolbar.MenuItem;
-import com.android.car.ui.toolbar.NavButtonMode;
+import org.codelinaro.bike.ui.recyclerview.CarUiRecyclerView;
+import org.codelinaro.bike.ui.toolbar.MenuItem;
+import org.codelinaro.bike.ui.toolbar.NavButtonMode;
 
 import java.util.Arrays;
 import java.util.List;
@@ -135,7 +141,7 @@ public class QuickSettingFragment extends BaseFragment {
                 .setOnClickListener(i -> launchFullSettings())
                 .setIcon(R.drawable.ic_settings_gear)
                 .setShowIconAndTitle(true)
-                .setUxRestrictions(CarUxRestrictions.UX_RESTRICTIONS_NO_SETUP)
+                .setUxRestrictions(BikeUxRestrictions.UX_RESTRICTIONS_NO_SETUP)
                 .build();
     }
 
@@ -212,7 +218,7 @@ public class QuickSettingFragment extends BaseFragment {
      * Quick Settings should be viewable while driving
      */
     @Override
-    protected boolean canBeShown(@NonNull CarUxRestrictions carUxRestrictions) {
+    protected boolean canBeShown(@NonNull BikeUxRestrictions carUxRestrictions) {
         return true;
     }
 }

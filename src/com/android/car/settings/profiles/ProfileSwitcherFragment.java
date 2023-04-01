@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.profiles;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.os.Bundle;
 
 import androidx.annotation.LayoutRes;
@@ -67,13 +73,13 @@ public class ProfileSwitcherFragment extends BaseFragment {
      * Profile switcher fragment is distraction optimized, so is allowed at all times.
      */
     @Override
-    public boolean canBeShown(CarUxRestrictions carUxRestrictions) {
+    public boolean canBeShown(BikeUxRestrictions carUxRestrictions) {
         return true;
     }
 
 
     @Override
-    public void onUxRestrictionsChanged(CarUxRestrictions restrictionInfo) {
+    public void onUxRestrictionsChanged(BikeUxRestrictions restrictionInfo) {
         applyRestriction(CarUxRestrictionsHelper.isNoSetup(restrictionInfo));
     }
 

@@ -13,12 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.applications.specialaccess;
 
 import android.Manifest;
 import android.app.NotificationManager;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.PackageItemInfo;
@@ -39,7 +45,7 @@ import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.PreferenceController;
-import com.android.car.ui.preference.CarUiSwitchPreference;
+import org.codelinaro.bike.ui.preference.CarUiSwitchPreference;
 import com.android.settingslib.applications.ServiceListing;
 
 import java.util.List;
@@ -81,14 +87,14 @@ public class NotificationAccessPreferenceController extends PreferenceController
             };
 
     public NotificationAccessPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
                 context.getSystemService(NotificationManager.class));
     }
 
     @VisibleForTesting
     NotificationAccessPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions,
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions,
             NotificationManager notificationManager) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mNm = notificationManager;

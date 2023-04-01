@@ -12,6 +12,12 @@
 #  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
+
+# Changes from Qualcomm Innovation Center are provided under the following license:
+#
+# Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
 # Run this script to regenerate the overlayable.xml file.
 if [[ -z "$ANDROID_BUILD_TOP" ]]; then
   echo 'ANDROID_BUILD_TOP environment variable is empty; did you forget to run `lunch`?'
@@ -19,7 +25,7 @@ if [[ -z "$ANDROID_BUILD_TOP" ]]; then
 fi
 PROJECT_TOP=$ANDROID_BUILD_TOP/packages/apps/Car/Settings
 python3 $ANDROID_BUILD_TOP/packages/apps/Car/tests/tools/rro/generate-overlayable.py \
-    -n CarSettings \
+    -n BikeSettings \
     -r $PROJECT_TOP/res \
     -e $PROJECT_TOP/res/values/overlayable.xml $PROJECT_TOP/res/values/preference_keys.xml $PROJECT_TOP/res/values/preference_screen_keys.xml \
     -o $PROJECT_TOP/res/values/overlayable.xml

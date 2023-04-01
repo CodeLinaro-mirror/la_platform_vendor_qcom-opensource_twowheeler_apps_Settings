@@ -13,14 +13,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.qc;
 
 import static android.os.UserManager.DISALLOW_BLUETOOTH;
 import static android.os.UserManager.DISALLOW_CONFIG_BLUETOOTH;
 
-import static com.android.car.qc.QCItem.QC_ACTION_TOGGLE_STATE;
-import static com.android.car.qc.QCItem.QC_TYPE_ACTION_TOGGLE;
+import static org.codelinaro.bike.qc.QCItem.QC_ACTION_TOGGLE_STATE;
+import static org.codelinaro.bike.qc.QCItem.QC_TYPE_ACTION_TOGGLE;
 import static com.android.car.settings.qc.QCUtils.getActionDisabledDialogIntent;
 
 import android.app.PendingIntent;
@@ -38,10 +44,10 @@ import android.os.Bundle;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.VisibleForTesting;
 
-import com.android.car.qc.QCActionItem;
-import com.android.car.qc.QCItem;
-import com.android.car.qc.QCList;
-import com.android.car.qc.QCRow;
+import org.codelinaro.bike.qc.QCActionItem;
+import org.codelinaro.bike.qc.QCItem;
+import org.codelinaro.bike.qc.QCList;
+import org.codelinaro.bike.qc.QCRow;
 import com.android.car.settings.R;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.enterprise.EnterpriseUtils;

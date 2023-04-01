@@ -14,8 +14,14 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
 
-<com.android.car.ui.uxr.DrawableStateRelativeLayout
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+
+<org.codelinaro.bike.ui.uxr.DrawableStateRelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -26,7 +32,7 @@
     android:tag="carUiPreference"
     android:paddingStart="?android:attr/listPreferredItemPaddingStart">
 
-    <com.android.car.ui.uxr.DrawableStateImageView
+    <org.codelinaro.bike.ui.uxr.DrawableStateImageView
         android:id="@android:id/icon"
         android:layout_width="@dimen/car_ui_preference_icon_size"
         android:layout_height="@dimen/car_ui_preference_icon_size"
@@ -48,14 +54,14 @@
         android:layout_toStartOf="@android:id/widget_frame"
         android:orientation="vertical">
 
-        <com.android.car.ui.uxr.DrawableStateTextView
+        <org.codelinaro.bike.ui.uxr.DrawableStateTextView
             android:id="@android:id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:textAppearance="@style/TextAppearance.CarUi.PreferenceTitle"/>
 
-        <com.android.car.ui.uxr.DrawableStateTextView
+        <org.codelinaro.bike.ui.uxr.DrawableStateTextView
             android:id="@android:id/summary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -71,4 +77,4 @@
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"/>
 
-</com.android.car.ui.uxr.DrawableStateRelativeLayout>
+</org.codelinaro.bike.ui.uxr.DrawableStateRelativeLayout>

@@ -14,6 +14,12 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 
 <com.android.car.ui.FocusArea
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -23,7 +29,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <com.android.car.ui.recyclerview.CarUiRecyclerView
+        <org.codelinaro.bike.ui.recyclerview.CarUiRecyclerView
             android:id="@+id/quick_settings_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

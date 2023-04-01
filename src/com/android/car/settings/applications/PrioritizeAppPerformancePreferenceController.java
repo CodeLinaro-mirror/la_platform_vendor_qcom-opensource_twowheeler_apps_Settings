@@ -13,13 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.applications;
 
-import android.car.Car;
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.watchdog.CarWatchdogManager;
-import android.car.watchdog.PackageKillableState;
+import codelinaro.bike.Bike;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.watchdog.BikeWatchdogManager;
+import codelinaro.bike.watchdog.PackageKillableState;
 import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.os.UserHandle;
@@ -48,9 +54,9 @@ public class PrioritizeAppPerformancePreferenceController
 
     private final Object mLock = new Object();
     @GuardedBy("mLock")
-    private CarWatchdogManager mCarWatchdogManager;
+    private BikeWatchdogManager mCarWatchdogManager;
 
-    private Car mCar;
+    private Bike mCar;
     private String mPackageName;
     private UserHandle mUserHandle;
 
@@ -61,7 +67,7 @@ public class PrioritizeAppPerformancePreferenceController
 
     public PrioritizeAppPerformancePreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController,
-            CarUxRestrictions uxRestrictions) {
+            BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
     }
 
@@ -71,11 +77,11 @@ public class PrioritizeAppPerformancePreferenceController
             mCar.disconnect();
             mCar = null;
         }
-        mCar = Car.createCar(getContext(), null, Car.CAR_WAIT_TIMEOUT_WAIT_FOREVER,
+        mCar = Bike.createBike(getContext(), null, Bike.CAR_WAIT_TIMEOUT_WAIT_FOREVER,
                 (car, isReady) -> {
                     synchronized (mLock) {
                         mCarWatchdogManager = isReady
-                                ? (CarWatchdogManager) car.getCarManager(Car.CAR_WATCHDOG_SERVICE)
+                                ? (BikeWatchdogManager) car.getCarManager(Bike.CAR_WATCHDOG_SERVICE)
                                 : null;
                     }
                 });

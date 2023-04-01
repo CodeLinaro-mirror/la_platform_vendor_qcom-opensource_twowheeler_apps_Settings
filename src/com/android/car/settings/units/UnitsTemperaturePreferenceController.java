@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.units;
 
-import android.car.VehiclePropertyIds;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.VehiclePropertyIds;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 
 import androidx.preference.ListPreference;
@@ -28,7 +34,7 @@ import com.android.car.settings.common.FragmentController;
 public class UnitsTemperaturePreferenceController extends UnitsBasePreferenceController {
 
     public UnitsTemperaturePreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
     }
 

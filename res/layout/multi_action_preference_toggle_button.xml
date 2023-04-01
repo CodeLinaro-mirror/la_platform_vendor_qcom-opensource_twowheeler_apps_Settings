@@ -14,7 +14,13 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
-<com.android.car.ui.uxr.DrawableStateToggleButton
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+<org.codelinaro.bike.ui.uxr.DrawableStateToggleButton
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/multi_action_preference_toggle_button"
     android:background="@android:color/transparent"

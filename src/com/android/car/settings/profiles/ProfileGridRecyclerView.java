@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.profiles;
 
@@ -22,8 +28,8 @@ import static android.os.UserManager.SWITCHABILITY_STATUS_OK;
 import android.annotation.IntDef;
 import android.app.Activity;
 import android.app.ActivityManager;
-import android.car.Car;
-import android.car.user.CarUserManager;
+import codelinaro.bike.Bike;
+import codelinaro.bike.user.BikeUserManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -78,8 +84,8 @@ public class ProfileGridRecyclerView extends RecyclerView {
     private AddNewProfileTask mAddNewProfileTask;
     private boolean mEnableAddProfileButton;
     private ProfileIconProvider mProfileIconProvider;
-    private Car mCar;
-    private CarUserManager mCarUserManager;
+    private Bike mCar;
+    private BikeUserManager mCarUserManager;
 
     private final BroadcastReceiver mProfileUpdateReceiver = new BroadcastReceiver() {
         @Override
@@ -94,8 +100,8 @@ public class ProfileGridRecyclerView extends RecyclerView {
         mUserManager = UserManager.get(mContext);
         mProfileIconProvider = new ProfileIconProvider();
         mEnableAddProfileButton = true;
-        mCar = Car.createCar(mContext);
-        mCarUserManager = (CarUserManager) mCar.getCarManager(Car.CAR_USER_SERVICE);
+        mCar = Bike.createBike(mContext);
+        mCarUserManager = (BikeUserManager) mCar.getCarManager(Bike.CAR_USER_SERVICE);
 
         addItemDecoration(new ItemSpacingDecoration(context.getResources().getDimensionPixelSize(
                 R.dimen.profile_switcher_vertical_spacing_between_profiles)));

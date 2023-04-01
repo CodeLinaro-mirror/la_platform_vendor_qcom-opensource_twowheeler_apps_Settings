@@ -13,12 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.common;
 
 import androidx.fragment.app.Fragment;
 
-import com.android.car.ui.toolbar.ToolbarController;
+import org.codelinaro.bike.ui.toolbar.ToolbarController;
 
 /**
  * Implemented by Settings {@link android.app.Activity} instances to host Settings {@link Fragment}

@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.common;
 
@@ -20,9 +26,9 @@ import static android.view.ViewGroup.FOCUS_BEFORE_DESCENDANTS;
 import static android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS;
 import static android.view.accessibility.AccessibilityNodeInfo.ACTION_FOCUS;
 
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager;
-import android.car.drivingstate.CarUxRestrictionsManager.OnUxRestrictionsChangedListener;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager.OnUxRestrictionsChangedListener;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
@@ -44,15 +50,15 @@ import androidx.fragment.app.FragmentManager.OnBackStackChangedListener;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
-import com.android.car.apps.common.util.Themes;
+import org.codelinaro.bike.apps.common.util.Themes;
 import com.android.car.settings.R;
 import com.android.car.settings.common.rotary.SettingsFocusParkingView;
-import com.android.car.ui.baselayout.Insets;
-import com.android.car.ui.baselayout.InsetsChangedListener;
-import com.android.car.ui.core.CarUi;
-import com.android.car.ui.toolbar.MenuItem;
-import com.android.car.ui.toolbar.NavButtonMode;
-import com.android.car.ui.toolbar.ToolbarController;
+import org.codelinaro.bike.ui.baselayout.Insets;
+import org.codelinaro.bike.ui.baselayout.InsetsChangedListener;
+import org.codelinaro.bike.ui.core.CarUi;
+import org.codelinaro.bike.ui.toolbar.MenuItem;
+import org.codelinaro.bike.ui.toolbar.NavButtonMode;
+import org.codelinaro.bike.ui.toolbar.ToolbarController;
 import com.android.settingslib.core.lifecycle.HideNonSystemOverlayMixin;
 
 import java.util.Collections;
@@ -99,9 +105,9 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
     private ViewGroup mFragmentContainer;
     private View mRestrictedMessage;
     // Default to minimum restriction.
-    private CarUxRestrictions mCarUxRestrictions = new CarUxRestrictions.Builder(
+    private BikeUxRestrictions mCarUxRestrictions = new BikeUxRestrictions.Builder(
             /* reqOpt= */ true,
-            CarUxRestrictions.UX_RESTRICTIONS_BASELINE,
+            BikeUxRestrictions.UX_RESTRICTIONS_BASELINE,
             /* timestamp= */ 0
     ).build();
 
@@ -251,7 +257,7 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
     }
 
     @Override
-    public void onUxRestrictionsChanged(CarUxRestrictions restrictionInfo) {
+    public void onUxRestrictionsChanged(BikeUxRestrictions restrictionInfo) {
         mCarUxRestrictions = restrictionInfo;
 
         // Update restrictions for current fragment.
@@ -266,15 +272,15 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
             // Update restrictions for top level menu (if present).
             Fragment topLevelMenu =
                     getSupportFragmentManager().findFragmentById(R.id.top_level_menu);
-            if (topLevelMenu instanceof CarUxRestrictionsManager.OnUxRestrictionsChangedListener) {
-                ((CarUxRestrictionsManager.OnUxRestrictionsChangedListener) topLevelMenu)
+            if (topLevelMenu instanceof BikeUxRestrictionsManager.OnUxRestrictionsChangedListener) {
+                ((BikeUxRestrictionsManager.OnUxRestrictionsChangedListener) topLevelMenu)
                         .onUxRestrictionsChanged(restrictionInfo);
             }
         }
     }
 
     @Override
-    public CarUxRestrictions getCarUxRestrictions() {
+    public BikeUxRestrictions getCarUxRestrictions() {
         return mCarUxRestrictions;
     }
 
@@ -400,7 +406,7 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
         MenuItem searchButton = new MenuItem.Builder(this)
                 .setToSearch()
                 .setOnClickListener(i -> onSearchButtonClicked())
-                .setUxRestrictions(CarUxRestrictions.UX_RESTRICTIONS_NO_KEYBOARD)
+                .setUxRestrictions(BikeUxRestrictions.UX_RESTRICTIONS_NO_KEYBOARD)
                 .setId(R.id.toolbar_menu_item_0)
                 .build();
         List<MenuItem> items = Collections.singletonList(searchButton);

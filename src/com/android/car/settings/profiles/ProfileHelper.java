@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 package com.android.car.settings.profiles;
 
 import static com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment.DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG;
@@ -25,13 +31,13 @@ import android.annotation.StringRes;
 import android.annotation.UserIdInt;
 import android.app.ActivityManager;
 import android.app.admin.DevicePolicyManager;
-import android.car.Car;
-import android.car.user.CarUserManager;
-import android.car.user.OperationResult;
-import android.car.user.UserCreationResult;
-import android.car.user.UserRemovalResult;
-import android.car.user.UserSwitchResult;
-import android.car.util.concurrent.AsyncFuture;
+import codelinaro.bike.Bike;
+import codelinaro.bike.user.BikeUserManager;
+import codelinaro.bike.user.OperationResult;
+import codelinaro.bike.user.UserCreationResult;
+import codelinaro.bike.user.UserRemovalResult;
+import codelinaro.bike.user.UserSwitchResult;
+import codelinaro.bike.util.concurrent.AsyncFuture;
 import android.content.Context;
 import android.content.pm.UserInfo;
 import android.content.res.Resources;
@@ -65,7 +71,7 @@ public class ProfileHelper {
     private static ProfileHelper sInstance;
 
     private final UserManager mUserManager;
-    private final CarUserManager mCarUserManager;
+    private final BikeUserManager mCarUserManager;
     private final Resources mResources;
     private final String mDefaultAdminName;
     private final String mDefaultGuestName;
@@ -120,7 +126,7 @@ public class ProfileHelper {
 
     @VisibleForTesting
     ProfileHelper(UserManager userManager, Resources resources, String defaultAdminName,
-            String defaultGuestName, CarUserManager carUserManager) {
+            String defaultGuestName, BikeUserManager carUserManager) {
         mUserManager = userManager;
         mResources = resources;
         mDefaultAdminName = defaultAdminName;
@@ -128,9 +134,9 @@ public class ProfileHelper {
         mCarUserManager = carUserManager;
     }
 
-    private static CarUserManager getCarUserManager(@NonNull Context context) {
-        Car car = Car.createCar(context);
-        CarUserManager carUserManager = (CarUserManager) car.getCarManager(Car.CAR_USER_SERVICE);
+    private static BikeUserManager getCarUserManager(@NonNull Context context) {
+        Bike car = Bike.createBike(context);
+        BikeUserManager carUserManager = (BikeUserManager) car.getCarManager(Bike.CAR_USER_SERVICE);
         return carUserManager;
     }
 

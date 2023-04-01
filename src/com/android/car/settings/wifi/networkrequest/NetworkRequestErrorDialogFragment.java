@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.wifi.networkrequest;
 
@@ -24,7 +30,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
 import com.android.car.settings.R;
-import com.android.car.ui.AlertDialogBuilder;
+import org.codelinaro.bike.ui.AlertDialogBuilder;
 
 /**
  * The dialog shows an error message when requesting network {@link NetworkRequestDialogFragment}.

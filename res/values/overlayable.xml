@@ -10,11 +10,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.-->
 <!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+<!--
 THIS FILE WAS AUTO GENERATED, DO NOT EDIT MANUALLY.
 REGENERATE USING packages/apps/Car/tests/tools/rro/generate-overlayable.py
 -->
 <resources>
-  <overlayable name="CarSettings">
+  <overlayable name="BikeSettings">
     <policy type="system|product|signature">
       <item type="animator" name="trans_left_in"/>
       <item type="animator" name="trans_left_out"/>

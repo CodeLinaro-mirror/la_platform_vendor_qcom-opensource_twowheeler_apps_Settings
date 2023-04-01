@@ -14,6 +14,12 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -36,7 +42,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <com.android.car.ui.uxr.DrawableStateLinearLayout
+        <org.codelinaro.bike.ui.uxr.DrawableStateLinearLayout
             android:id="@+id/button1"
             style="?android:attr/buttonBarButtonStyle"
             android:background="?android:attr/selectableItemBackground"
@@ -45,7 +51,7 @@
             android:layout_weight="1"
             android:orientation="horizontal"
             android:minHeight="?android:attr/listPreferredItemHeightSmall">
-            <com.android.car.ui.uxr.DrawableStateImageView
+            <org.codelinaro.bike.ui.uxr.DrawableStateImageView
                 android:id="@+id/button1Icon"
                 style="@style/PreferenceButtonIconAppearance"
                 android:layout_width="@dimen/secondary_icon_size"
@@ -53,15 +59,15 @@
                 android:scaleType="fitCenter"
                 android:layout_marginEnd="@dimen/action_buttons_icon_margin_end"
                 android:selectable="false"/>
-            <com.android.car.ui.uxr.DrawableStateTextView
+            <org.codelinaro.bike.ui.uxr.DrawableStateTextView
                 android:id="@+id/button1Text"
                 style="@style/PreferenceButtonTextAppearance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:selectable="false"/>
-        </com.android.car.ui.uxr.DrawableStateLinearLayout>
+        </org.codelinaro.bike.ui.uxr.DrawableStateLinearLayout>
 
-        <com.android.car.ui.uxr.DrawableStateLinearLayout
+        <org.codelinaro.bike.ui.uxr.DrawableStateLinearLayout
             android:id="@+id/button2"
             style="?android:attr/buttonBarButtonStyle"
             android:background="?android:attr/selectableItemBackground"
@@ -70,7 +76,7 @@
             android:layout_weight="1"
             android:orientation="horizontal"
             android:minHeight="?android:attr/listPreferredItemHeightSmall">
-            <com.android.car.ui.uxr.DrawableStateImageView
+            <org.codelinaro.bike.ui.uxr.DrawableStateImageView
                 android:id="@+id/button2Icon"
                 style="@style/PreferenceButtonIconAppearance"
                 android:layout_width="@dimen/secondary_icon_size"
@@ -78,15 +84,15 @@
                 android:scaleType="fitCenter"
                 android:layout_marginEnd="@dimen/action_buttons_icon_margin_end"
                 android:selectable="false"/>
-            <com.android.car.ui.uxr.DrawableStateTextView
+            <org.codelinaro.bike.ui.uxr.DrawableStateTextView
                 android:id="@+id/button2Text"
                 style="@style/PreferenceButtonTextAppearance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:selectable="false"/>
-        </com.android.car.ui.uxr.DrawableStateLinearLayout>
+        </org.codelinaro.bike.ui.uxr.DrawableStateLinearLayout>
 
-        <com.android.car.ui.uxr.DrawableStateLinearLayout
+        <org.codelinaro.bike.ui.uxr.DrawableStateLinearLayout
             android:id="@+id/button3"
             style="?android:attr/buttonBarButtonStyle"
             android:background="?android:attr/selectableItemBackground"
@@ -95,7 +101,7 @@
             android:layout_weight="1"
             android:orientation="horizontal"
             android:minHeight="?android:attr/listPreferredItemHeightSmall">
-            <com.android.car.ui.uxr.DrawableStateImageView
+            <org.codelinaro.bike.ui.uxr.DrawableStateImageView
                 android:id="@+id/button3Icon"
                 style="@style/PreferenceButtonIconAppearance"
                 android:layout_width="@dimen/secondary_icon_size"
@@ -103,15 +109,15 @@
                 android:scaleType="fitCenter"
                 android:layout_marginEnd="@dimen/action_buttons_icon_margin_end"
                 android:selectable="false"/>
-            <com.android.car.ui.uxr.DrawableStateTextView
+            <org.codelinaro.bike.ui.uxr.DrawableStateTextView
                 android:id="@+id/button3Text"
                 style="@style/PreferenceButtonTextAppearance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:selectable="false"/>
-        </com.android.car.ui.uxr.DrawableStateLinearLayout>
+        </org.codelinaro.bike.ui.uxr.DrawableStateLinearLayout>
 
-        <com.android.car.ui.uxr.DrawableStateLinearLayout
+        <org.codelinaro.bike.ui.uxr.DrawableStateLinearLayout
             android:id="@+id/button4"
             style="?android:attr/buttonBarButtonStyle"
             android:background="?android:attr/selectableItemBackground"
@@ -120,7 +126,7 @@
             android:layout_weight="1"
             android:orientation="horizontal"
             android:minHeight="?android:attr/listPreferredItemHeightSmall">
-            <com.android.car.ui.uxr.DrawableStateImageView
+            <org.codelinaro.bike.ui.uxr.DrawableStateImageView
                 android:id="@+id/button4Icon"
                 style="@style/PreferenceButtonIconAppearance"
                 android:layout_width="@dimen/secondary_icon_size"
@@ -128,13 +134,13 @@
                 android:scaleType="fitCenter"
                 android:layout_marginEnd="@dimen/action_buttons_icon_margin_end"
                 android:selectable="false"/>
-            <com.android.car.ui.uxr.DrawableStateTextView
+            <org.codelinaro.bike.ui.uxr.DrawableStateTextView
                 android:id="@+id/button4Text"
                 style="@style/PreferenceButtonTextAppearance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:selectable="false"/>
-        </com.android.car.ui.uxr.DrawableStateLinearLayout>
+        </org.codelinaro.bike.ui.uxr.DrawableStateLinearLayout>
 
     </LinearLayout>
 

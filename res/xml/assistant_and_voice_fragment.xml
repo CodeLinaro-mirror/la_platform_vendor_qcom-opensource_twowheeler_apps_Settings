@@ -14,13 +14,19 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/assistant_and_voice_setting_title"
     android:key="@string/psk_assistant_and_voice_settings">
-    <com.android.car.ui.preference.CarUiTwoActionIconPreference
+    <org.codelinaro.bike.ui.preference.CarUiTwoActionIconPreference
         android:key="@string/pk_default_assist"
         android:title="@string/assistant_and_voice_assistant_app_title"
         settings:controller="com.android.car.settings.applications.defaultapps.DefaultAssistantPickerEntryPreferenceController"
@@ -38,7 +44,7 @@
         android:title="@string/assist_access_screenshot_title"
         settings:controller="com.android.car.settings.applications.assist.ScreenshotContextPreferenceController"
         settings:iconSpaceReserved="true"/>
-    <com.android.car.ui.preference.CarUiTwoActionIconPreference
+    <org.codelinaro.bike.ui.preference.CarUiTwoActionIconPreference
         android:fragment="com.android.car.settings.applications.assist.DefaultVoiceInputPickerFragment"
         android:key="@string/pk_default_voice_input"
         android:title="@string/voice_input_settings_title"

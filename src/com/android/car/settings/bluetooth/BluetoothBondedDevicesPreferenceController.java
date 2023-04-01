@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.bluetooth;
 
@@ -20,7 +26,7 @@ import static android.os.UserManager.DISALLOW_CONFIG_BLUETOOTH;
 
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothProfile;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.os.UserManager;
 
@@ -50,10 +56,10 @@ import java.util.Set;
  * <ul>
  * <li>{@code BLUETOOTH_BUTTON}: always available and enabled.
  * <li>{@code PHONE_BUTTON}: available when the device has {@code BluetoothProfile.HEADSET_CLIENT}
- * and {@code CarUxRestrictions.UX_RESTRICTIONS_NO_SETUP} is not set. Disabled but clickable when
+ * and {@code BikeUxRestrictions.UX_RESTRICTIONS_NO_SETUP} is not set. Disabled but clickable when
  * {@link UserManager.DISALLOW_CONFIG_BLUETOOTH} is set.
  * <li>{@code MEDIA_BUTTON}: available when the device has {@code BluetoothProfile.A2DP_SINK} and
- * {@code CarUxRestrictions.UX_RESTRICTIONS_NO_SETUP} is not set; Disabled but clickable when
+ * {@code BikeUxRestrictions.UX_RESTRICTIONS_NO_SETUP} is not set; Disabled but clickable when
  * {@link UserManager.DISALLOW_CONFIG_BLUETOOTH} is set.
  * </ul>
  *
@@ -84,13 +90,13 @@ public class BluetoothBondedDevicesPreferenceController extends
     private boolean mHasUxRestriction;
 
     public BluetoothBondedDevicesPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
     }
 
     @VisibleForTesting
     BluetoothBondedDevicesPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions,
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions,
             LocalBluetoothManager localBluetoothManager, UserManager userManager) {
         super(context, preferenceKey, fragmentController, uxRestrictions, localBluetoothManager,
                 userManager);

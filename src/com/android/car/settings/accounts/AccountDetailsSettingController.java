@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.accounts;
 
 import android.accounts.Account;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.os.Bundle;
 
@@ -40,7 +46,7 @@ public class AccountDetailsSettingController extends ExtraSettingsPreferenceCont
     private Account mAccount;
 
     public AccountDetailsSettingController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions restrictionInfo) {
+            FragmentController fragmentController, BikeUxRestrictions restrictionInfo) {
         super(context, preferenceKey, fragmentController, restrictionInfo);
     }
 

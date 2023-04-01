@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 package com.android.car.settings.enterprise;
 
 import android.annotation.Nullable;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.os.UserHandle;
 
@@ -38,14 +44,14 @@ public final class EnterpriseSetDefaultAppsPreferenceController
     private Integer mCount;
 
     public EnterpriseSetDefaultAppsPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
                 /* applicationFeatureProvider= */ null);
     }
 
     @VisibleForTesting
     EnterpriseSetDefaultAppsPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions,
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions,
             @Nullable ApplicationFeatureProvider applicationFeatureProvider) {
         super(context, preferenceKey, fragmentController, uxRestrictions,
                 /* enterprisePrivacyFeatureProvider= */ null, applicationFeatureProvider);

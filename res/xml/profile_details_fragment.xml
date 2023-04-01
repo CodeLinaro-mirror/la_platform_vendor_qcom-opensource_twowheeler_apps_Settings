@@ -13,6 +13,12 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
                   xmlns:settings="http://schemas.android.com/apk/res-auto"
@@ -35,7 +41,7 @@
             android:title="@string/account_list_title"
             settings:controller="com.android.car.settings.accounts.AccountListPreferenceController"
             settings:searchable="false"/>
-        <com.android.car.ui.preference.CarUiPreference
+        <org.codelinaro.bike.ui.preference.CarUiPreference
             android:key="@string/pk_account_settings_add"
             android:title="@string/user_add_account_menu"
             android:icon="@drawable/ic_add"
@@ -57,12 +63,12 @@
             </intent>
         </com.android.car.settings.common.LogicalPreferenceGroup>
     </com.android.car.settings.common.LogicalPreferenceGroup>
-    <com.android.car.ui.preference.CarUiPreference
+    <org.codelinaro.bike.ui.preference.CarUiPreference
         android:key="@string/pk_profile_details_delete"
         android:title="@string/delete_this_profile_text"
         settings:controller="com.android.car.settings.profiles.ProfileDetailsDeletePreferenceController"
         settings:showChevron="false"/>
-    <com.android.car.ui.preference.CarUiPreference
+    <org.codelinaro.bike.ui.preference.CarUiPreference
         android:key="@string/pk_profile_details_end_session"
         android:title="@*android:string/global_action_logout"
         settings:controller="com.android.car.settings.profiles.ProfileDetailsEndSessionPreferenceController"

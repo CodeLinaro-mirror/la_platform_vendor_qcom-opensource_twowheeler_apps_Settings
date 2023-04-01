@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.enterprise;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.content.Intent;
 import android.provider.Settings;
@@ -34,7 +40,7 @@ public final class EnterpriseDisclosurePreferenceController extends
         BaseEnterprisePreferenceController<CarFooterPreference> {
 
     public EnterpriseDisclosurePreferenceController(Context context, String key,
-            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, key, fragmentController, uxRestrictions);
     }
 

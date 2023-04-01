@@ -13,10 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.home;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -27,9 +33,9 @@ import androidx.annotation.XmlRes;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.SettingsFragment;
-import com.android.car.ui.toolbar.MenuItem;
-import com.android.car.ui.toolbar.NavButtonMode;
-import com.android.car.ui.toolbar.ToolbarController;
+import org.codelinaro.bike.ui.toolbar.MenuItem;
+import org.codelinaro.bike.ui.toolbar.NavButtonMode;
+import org.codelinaro.bike.ui.toolbar.ToolbarController;
 
 import java.util.Collections;
 import java.util.List;
@@ -68,7 +74,7 @@ public class HomepageFragment extends SettingsFragment {
         mSearchButton = new MenuItem.Builder(getContext())
                 .setToSearch()
                 .setOnClickListener(i -> onSearchButtonClicked())
-                .setUxRestrictions(CarUxRestrictions.UX_RESTRICTIONS_NO_KEYBOARD)
+                .setUxRestrictions(BikeUxRestrictions.UX_RESTRICTIONS_NO_KEYBOARD)
                 .build();
     }
 

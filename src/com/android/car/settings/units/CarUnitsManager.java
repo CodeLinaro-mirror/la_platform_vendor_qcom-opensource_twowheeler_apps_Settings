@@ -13,15 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.units;
 
-import android.car.Car;
-import android.car.CarNotConnectedException;
-import android.car.VehiclePropertyIds;
-import android.car.VehicleUnit;
-import android.car.hardware.CarPropertyConfig;
-import android.car.hardware.property.CarPropertyManager;
+import codelinaro.bike.Bike;
+import codelinaro.bike.BikeNotConnectedException;
+import codelinaro.bike.VehiclePropertyIds;
+import codelinaro.bike.VehicleUnit;
+import codelinaro.bike.hardware.BikePropertyConfig;
+import codelinaro.bike.hardware.property.BikePropertyManager;
 import android.content.Context;
 import android.util.ArraySet;
 
@@ -30,21 +36,21 @@ import com.android.car.settings.common.Logger;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Utility to read and write {@link Unit}-related properties in {@link CarPropertyManager}. */
+/** Utility to read and write {@link Unit}-related properties in {@link BikePropertyManager}. */
 public class CarUnitsManager {
     private static final Logger LOG = new Logger(CarUnitsManager.class);
     private static final int AREA_ID = 0;
 
     private Context mContext;
-    private Car mCar;
-    private CarPropertyManager mCarPropertyManager;
+    private Bike mCar;
+    private BikePropertyManager mCarPropertyManager;
     private OnCarServiceListener mCarServiceListener;
 
     public CarUnitsManager(Context context) {
         mContext = context;
-        mCar = Car.createCar(mContext);
+        mCar = Bike.createBike(mContext);
         mCarPropertyManager =
-                (CarPropertyManager) mCar.getCarManager(Car.PROPERTY_SERVICE);
+                (BikePropertyManager) mCar.getCarManager(Bike.PROPERTY_SERVICE);
     }
 
     /**
@@ -76,7 +82,7 @@ public class CarUnitsManager {
 
         try {
             intProperty = mCarPropertyManager.getIntProperty(propertyId, AREA_ID);
-        } catch (CarNotConnectedException e) {
+        } catch (BikeNotConnectedException e) {
             LOG.e("Property is unavailable because Car is not connected.");
         }
 
@@ -86,7 +92,7 @@ public class CarUnitsManager {
     protected Unit[] getUnitsSupportedByProperty(int propertyId) {
         ArraySet<Integer> propertyIdSet = new ArraySet<Integer>();
         propertyIdSet.add(propertyId);
-        List<CarPropertyConfig> configs = mCarPropertyManager.getPropertyList(propertyIdSet);
+        List<BikePropertyConfig> configs = mCarPropertyManager.getPropertyList(propertyIdSet);
         List<Integer> availableUnitsId = new ArrayList<Integer>();
         List<Unit> units = new ArrayList<Unit>();
 
@@ -96,7 +102,7 @@ public class CarUnitsManager {
 
         // Checks if the property is read-write property
         if (configs.get(0).getAccess()
-                != CarPropertyConfig.VEHICLE_PROPERTY_ACCESS_READ_WRITE) {
+                != BikePropertyConfig.VEHICLE_PROPERTY_ACCESS_READ_WRITE) {
             return null;
         }
 
@@ -127,8 +133,8 @@ public class CarUnitsManager {
             } else {
                 return null;
             }
-        } catch (CarNotConnectedException e) {
-            LOG.e("CarPropertyManager cannot get property because Car is not connected.");
+        } catch (BikeNotConnectedException e) {
+            LOG.e("BikePropertyManager cannot get property because Car is not connected.");
             return null;
         }
     }
@@ -136,8 +142,8 @@ public class CarUnitsManager {
     protected void setUnitUsedByProperty(int propertyId, int unitId) {
         try {
             mCarPropertyManager.setIntProperty(propertyId, AREA_ID, unitId);
-        } catch (CarNotConnectedException e) {
-            LOG.e("CarPropertyManager cannot set property because Car is not connected.");
+        } catch (BikeNotConnectedException e) {
+            LOG.e("BikePropertyManager cannot set property because Car is not connected.");
         }
     }
 
@@ -150,7 +156,7 @@ public class CarUnitsManager {
         try {
             return mCarPropertyManager.getBooleanProperty(
                     VehiclePropertyIds.FUEL_CONSUMPTION_UNITS_DISTANCE_OVER_VOLUME, AREA_ID);
-        } catch (CarNotConnectedException e) {
+        } catch (BikeNotConnectedException e) {
             return true; // Defaults to True.
         }
     }
@@ -159,9 +165,9 @@ public class CarUnitsManager {
     public interface OnCarServiceListener {
         /**
          * Callback to be run when {@link Car} service is connected and {@link
-         * CarPropertyManager} becomes available.
+         * BikePropertyManager} becomes available.
          */
-        void handleServiceConnected(CarPropertyManager carPropertyManager);
+        void handleServiceConnected(BikePropertyManager carPropertyManager);
 
         /** Callback to be run when {@link Car} service is disconnected. */
         void handleServiceDisconnected();

@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.qc;
 
-import static com.android.car.qc.QCItem.QC_ACTION_TOGGLE_STATE;
-import static com.android.car.qc.QCItem.QC_TYPE_ACTION_SWITCH;
+import static org.codelinaro.bike.qc.QCItem.QC_ACTION_TOGGLE_STATE;
+import static org.codelinaro.bike.qc.QCItem.QC_TYPE_ACTION_SWITCH;
 import static com.android.car.settings.qc.QCUtils.getActionDisabledDialogIntent;
 import static com.android.car.settings.qc.SettingsQCRegistry.ADAPTIVE_BRIGHTNESS_SWITCH_URI;
 
@@ -29,10 +35,10 @@ import android.provider.Settings;
 
 import androidx.annotation.VisibleForTesting;
 
-import com.android.car.qc.QCActionItem;
-import com.android.car.qc.QCItem;
-import com.android.car.qc.QCList;
-import com.android.car.qc.QCRow;
+import org.codelinaro.bike.qc.QCActionItem;
+import org.codelinaro.bike.qc.QCItem;
+import org.codelinaro.bike.qc.QCList;
+import org.codelinaro.bike.qc.QCRow;
 import com.android.car.settings.R;
 import com.android.car.settings.enterprise.EnterpriseUtils;
 

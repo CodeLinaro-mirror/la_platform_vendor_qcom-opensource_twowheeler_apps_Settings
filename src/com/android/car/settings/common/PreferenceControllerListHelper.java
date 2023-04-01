@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.common;
 
@@ -21,7 +27,7 @@ import static com.android.car.settings.common.PreferenceXmlParser.METADATA_KEY;
 
 import android.annotation.NonNull;
 import android.annotation.XmlRes;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -50,7 +56,7 @@ class PreferenceControllerListHelper {
      *         create.
      * @param fragmentController a valid {@link FragmentController} the preference
      *         controllers can use to navigate.
-     * @param uxRestrictions the current {@link CarUxRestrictions}.
+     * @param uxRestrictions the current {@link BikeUxRestrictions}.
      * @throws IllegalArgumentException if the XML resource cannot be parsed, if the XML
      *         resource contains elements which declare controllers without preference keys, if the
      *         XML resource contains controllers which cannot be instantiated successfully.
@@ -58,7 +64,7 @@ class PreferenceControllerListHelper {
     @NonNull
     static List<PreferenceController> getPreferenceControllersFromXml(Context context,
             @XmlRes int xmlResId, FragmentController fragmentController,
-            CarUxRestrictions uxRestrictions) {
+            BikeUxRestrictions uxRestrictions) {
         List<PreferenceController> controllers = new ArrayList<>();
         List<Bundle> preferenceMetadata;
         try {
@@ -88,11 +94,11 @@ class PreferenceControllerListHelper {
 
     private static PreferenceController createInstance(String controllerName,
             Context context, String key, FragmentController fragmentController,
-            CarUxRestrictions restrictionInfo) {
+            BikeUxRestrictions restrictionInfo) {
         try {
             Class<?> clazz = Class.forName(controllerName);
             Constructor<?> preferenceConstructor = clazz.getConstructor(Context.class, String.class,
-                    FragmentController.class, CarUxRestrictions.class);
+                    FragmentController.class, BikeUxRestrictions.class);
             Object[] params = new Object[]{context, key, fragmentController, restrictionInfo};
             return (PreferenceController) preferenceConstructor.newInstance(params);
         } catch (ClassNotFoundException | NoSuchMethodException | InstantiationException

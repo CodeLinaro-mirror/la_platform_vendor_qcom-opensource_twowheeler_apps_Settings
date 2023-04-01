@@ -13,18 +13,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 package com.android.car.settings.common;
 
 import android.app.Activity;
-import android.car.Car;
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager;
+import codelinaro.bike.Bike;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
 import android.content.Context;
 
 import androidx.annotation.Nullable;
 
 /**
- * Class that helps registering {@link CarUxRestrictionsManager.OnUxRestrictionsChangedListener} and
+ * Class that helps registering {@link BikeUxRestrictionsManager.OnUxRestrictionsChangedListener} and
  * managing car connection.
  */
 public class CarUxRestrictionsHelper {
@@ -32,20 +38,20 @@ public class CarUxRestrictionsHelper {
 
     // mCar is created in the constructor, but can be null if connection to the car is not
     // successful.
-    @Nullable private final Car mCar;
-    @Nullable private CarUxRestrictionsManager mCarUxRestrictionsManager;
+    @Nullable private final Bike mCar;
+    @Nullable private BikeUxRestrictionsManager mCarUxRestrictionsManager;
 
-    private final CarUxRestrictionsManager.OnUxRestrictionsChangedListener mListener;
+    private final BikeUxRestrictionsManager.OnUxRestrictionsChangedListener mListener;
 
     public CarUxRestrictionsHelper(Context context,
-            CarUxRestrictionsManager.OnUxRestrictionsChangedListener listener) {
+            BikeUxRestrictionsManager.OnUxRestrictionsChangedListener listener) {
         if (listener == null) {
             throw new IllegalArgumentException("Listener cannot be null.");
         }
         mListener = listener;
-        mCar = Car.createCar(context);
-        mCarUxRestrictionsManager = (CarUxRestrictionsManager)
-                mCar.getCarManager(Car.CAR_UX_RESTRICTION_SERVICE);
+        mCar = Bike.createBike(context);
+        mCarUxRestrictionsManager = (BikeUxRestrictionsManager)
+                mCar.getCarManager(Bike.CAR_UX_RESTRICTION_SERVICE);
         if (mCarUxRestrictionsManager != null) {
             mCarUxRestrictionsManager.registerListener(mListener);
             mListener.onUxRestrictionsChanged(
@@ -54,7 +60,7 @@ public class CarUxRestrictionsHelper {
     }
 
     /**
-     * Stops monitoring any changes in {@link CarUxRestrictions}.
+     * Stops monitoring any changes in {@link BikeUxRestrictions}.
      *
      * <p>This method should be called from {@code Activity}'s {@link Activity#onDestroy()}, or at
      * the time of this adapter being discarded.
@@ -77,9 +83,9 @@ public class CarUxRestrictionsHelper {
     /**
      * Checks if UX_RESTRICTIONS_NO_SETUP is set or not.
      */
-    public static boolean isNoSetup(CarUxRestrictions carUxRestrictions) {
+    public static boolean isNoSetup(BikeUxRestrictions carUxRestrictions) {
         return (carUxRestrictions.getActiveRestrictions()
-                & CarUxRestrictions.UX_RESTRICTIONS_NO_SETUP)
-                == CarUxRestrictions.UX_RESTRICTIONS_NO_SETUP;
+                & BikeUxRestrictions.UX_RESTRICTIONS_NO_SETUP)
+                == BikeUxRestrictions.UX_RESTRICTIONS_NO_SETUP;
     }
 }

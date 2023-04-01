@@ -13,12 +13,18 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
                   xmlns:settings="http://schemas.android.com/apk/res-auto"
                   android:title="@string/text_to_speech_settings"
                   android:key="@string/psk_text_to_speech_output">
-    <com.android.car.ui.preference.CarUiTwoActionIconPreference
+    <org.codelinaro.bike.ui.preference.CarUiTwoActionIconPreference
         android:fragment="com.android.car.settings.tts.PreferredEngineFragment"
         android:key="@string/pk_tts_preferred_engine_entry"
         android:title="@string/text_to_speech_preferred_engine_settings"
@@ -39,7 +45,7 @@
         <com.android.car.settings.common.SeekBarPreference
             android:key="@string/pk_tts_pitch"
             android:title="@string/tts_pitch"/>
-        <com.android.car.ui.preference.CarUiPreference
+        <org.codelinaro.bike.ui.preference.CarUiPreference
             android:key="@string/pk_tts_reset"
             android:title="@string/tts_reset"
             settings:showChevron="false"/>

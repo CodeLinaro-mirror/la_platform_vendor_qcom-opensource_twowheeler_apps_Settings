@@ -13,15 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.location;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
-import com.android.car.ui.preference.CarUiTwoActionTextPreference;
+import org.codelinaro.bike.ui.preference.CarUiTwoActionTextPreference;
 
 /**
  * The preference on Driver assistance page for enabling or disabling ADAS GNSS bypass.
@@ -32,7 +38,7 @@ public class AdasLocationSwitchSubMenuPreferenceController extends
     public AdasLocationSwitchSubMenuPreferenceController(Context context,
             String preferenceKey,
             FragmentController fragmentController,
-            CarUxRestrictions uxRestrictions) {
+            BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
     }
 

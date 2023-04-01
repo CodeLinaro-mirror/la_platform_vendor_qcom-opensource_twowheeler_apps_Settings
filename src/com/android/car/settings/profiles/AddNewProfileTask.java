@@ -13,13 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.profiles;
 
-import android.car.user.CarUserManager;
-import android.car.user.UserCreationResult;
-import android.car.userlib.UserHelper;
-import android.car.util.concurrent.AsyncFuture;
+import codelinaro.bike.user.BikeUserManager;
+import codelinaro.bike.user.UserCreationResult;
+import codelinaro.bike.userlib.UserHelper;
+import codelinaro.bike.util.concurrent.AsyncFuture;
 import android.content.Context;
 import android.content.pm.UserInfo;
 import android.os.AsyncTask;
@@ -35,10 +41,10 @@ public class AddNewProfileTask extends AsyncTask<String, Void, UserInfo> {
     private static final Logger LOG = new Logger(AddNewProfileTask.class);
 
     private final Context mContext;
-    private final CarUserManager mCarUserManager;
+    private final BikeUserManager mCarUserManager;
     private final AddNewProfileListener mAddNewProfileListener;
 
-    public AddNewProfileTask(Context context, CarUserManager carUserManager,
+    public AddNewProfileTask(Context context, BikeUserManager carUserManager,
             AddNewProfileListener addNewProfileListener) {
         mContext = context;
         mCarUserManager = carUserManager;

@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.settings.profiles;
 
@@ -25,8 +31,8 @@ import static com.android.car.settings.enterprise.ActionDisabledByAdminDialogFra
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByDpm;
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByUm;
 
-import android.car.Car;
-import android.car.user.CarUserManager;
+import codelinaro.bike.Bike;
+import codelinaro.bike.user.BikeUserManager;
 import android.content.Context;
 import android.os.UserManager;
 import android.widget.Toast;
@@ -62,8 +68,8 @@ public class AddProfileHandler implements AddNewProfileTask.AddNewProfileListene
     private final Context mContext;
     private final FragmentController mFragmentController;
     private final PreferenceController mPreferenceController;
-    private final Car mCar;
-    private CarUserManager mCarUserManager;
+    private final Bike mCar;
+    private BikeUserManager mCarUserManager;
 
     @VisibleForTesting
     ConfirmationDialogFragment.ConfirmListener mConfirmCreateNewProfileListener;
@@ -73,8 +79,8 @@ public class AddProfileHandler implements AddNewProfileTask.AddNewProfileListene
         mContext = context;
         mFragmentController = fragmentController;
         mPreferenceController = preferenceController;
-        mCar = Car.createCar(context);
-        mCarUserManager = (CarUserManager) mCar.getCarManager(Car.CAR_USER_SERVICE);
+        mCar = Bike.createBike(context);
+        mCarUserManager = (BikeUserManager) mCar.getCarManager(Bike.CAR_USER_SERVICE);
 
         mConfirmCreateNewProfileListener = arguments -> {
             mAddNewProfileTask = new AddNewProfileTask(mContext,
@@ -211,7 +217,7 @@ public class AddProfileHandler implements AddNewProfileTask.AddNewProfileListene
     }
 
     @VisibleForTesting
-    void setCarUserManager(CarUserManager carUserManager) {
+    void setCarUserManager(BikeUserManager carUserManager) {
         mCarUserManager = carUserManager;
     }
 }
