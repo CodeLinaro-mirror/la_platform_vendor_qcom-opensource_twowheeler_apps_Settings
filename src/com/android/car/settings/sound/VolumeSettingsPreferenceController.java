@@ -13,27 +13,36 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+*/
 
 package com.android.car.settings.sound;
 
-import static android.car.media.CarAudioManager.AUDIO_FEATURE_VOLUME_GROUP_MUTING;
-import static android.car.media.CarAudioManager.PRIMARY_AUDIO_ZONE;
 import static android.os.UserManager.DISALLOW_ADJUST_VOLUME;
 
-import static com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment.DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG;
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByDpm;
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByUm;
 import static com.android.car.settings.sound.VolumeItemParser.VolumeItem;
 
-import android.car.Car;
-import android.car.CarNotConnectedException;
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.media.CarAudioManager;
+import codelinaro.bike.Bike;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.media.AudioManager;
+import android.media.AudioAttributes;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.util.SparseArray;
+import android.util.SparseIntArray;
 import android.widget.Toast;
 
 import androidx.annotation.DrawableRes;
@@ -44,97 +53,70 @@ import androidx.preference.PreferenceGroup;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
-import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.PreferenceController;
 import com.android.car.settings.common.SeekBarPreference;
-import com.android.car.settings.enterprise.EnterpriseUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Business logic which parses car volume items into groups, creates a seek bar preference for each
- * group, and interfaces with the ringtone manager and audio manager.
- *
- * @see VolumeSettingsRingtoneManager
- * @see android.car.media.CarAudioManager
- */
 public class VolumeSettingsPreferenceController extends PreferenceController<PreferenceGroup> {
-    private static final Logger LOG = new Logger(VolumeSettingsPreferenceController.class);
-    private static final String VOLUME_GROUP_KEY = "volume_group_key";
-    private static final String VOLUME_USAGE_KEY = "volume_usage_key";
-
-    private final SparseArray<VolumeItem> mVolumeItems;
-    private final List<VolumeSeekBarPreference> mVolumePreferences = new ArrayList<>();
-    private final VolumeSettingsRingtoneManager mRingtoneManager;
+    // NOTE: Updated functional changes from AOSP Settings to adapt for Bike.
+    private static final String TAG = VolumeSettingsPreferenceController.class.getSimpleName();
+    private static final String VOLUME_STREAM_KEY = "volume_stream_key";
+    private static final int INVALID_STREAM_TYPE = -1;
 
     private final Handler mUiHandler;
+    private final SparseIntArray mUsageToStreamMap = new SparseIntArray();
+    private final List<VolumeSeekBarPreference> mVolumePreferences = new ArrayList<>();
+    private final SparseArray<VolumeItem> mVolumeItems;
 
-    @VisibleForTesting
-    final CarAudioManager.CarVolumeCallback mVolumeChangeCallback =
-            new CarAudioManager.CarVolumeCallback() {
-                @Override
-                public void onGroupVolumeChanged(int zoneId, int groupId, int flags) {
-                    updateVolumeAndMute(zoneId, groupId);
-                }
-
-                @Override
-                public void onMasterMuteChanged(int zoneId, int flags) {
-
-                    // Mute is not being used yet
-                }
-
-                @Override
-                public void onGroupMuteChanged(int zoneId, int groupId, int flags) {
-                    updateVolumeAndMute(zoneId, groupId);
-                }
-            };
-
-    private Car mCar;
-    private CarAudioManager mCarAudioManager;
+    private AudioManager mAudioManager;
+    private Context mContext;
+    private VolumeStateChangeListener mVolumeStateChangeListener;
 
     public VolumeSettingsPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController,
-            CarUxRestrictions uxRestrictions) {
-        this(context, preferenceKey, fragmentController, uxRestrictions, Car.createCar(context),
-                new VolumeSettingsRingtoneManager(context));
-    }
-
-    @VisibleForTesting
-    VolumeSettingsPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController,
-            CarUxRestrictions uxRestrictions, Car car,
-            VolumeSettingsRingtoneManager ringtoneManager) {
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
-        mCar = car;
-        mRingtoneManager = ringtoneManager;
-        mVolumeItems = VolumeItemParser.loadAudioUsageItems(context, carVolumeItemsXml());
-        mUiHandler = new Handler(Looper.getMainLooper());
 
-        mCarAudioManager = (CarAudioManager) mCar.getCarManager(Car.AUDIO_SERVICE);
-        if (mCarAudioManager != null) {
-            int volumeGroupCount = mCarAudioManager.getVolumeGroupCount();
+        mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+        mContext = context;
+        mUiHandler = new Handler(Looper.getMainLooper());
+        mVolumeItems = VolumeItemParser.loadAudioUsageItems(context, carVolumeItemsXml());
+        initializeUsageToStreamMap();
+
+        if (mAudioManager != null) {
             cleanUpVolumePreferences();
-            // Populates volume slider items from volume groups to UI.
-            for (int groupId = 0; groupId < volumeGroupCount; groupId++) {
-                VolumeItem volumeItem = getVolumeItemForUsages(
-                        mCarAudioManager.getUsagesForVolumeGroupId(groupId));
+            for (int i = 0; i < mVolumeItems.size(); i++) {
+                int key = mVolumeItems.keyAt(i);
+                VolumeItem volumeItem = mVolumeItems.get(key);
+                int stream = mUsageToStreamMap.get(volumeItem.getUsage(), INVALID_STREAM_TYPE);
+                // select only if stream is present for the usage
+                if (stream < 0) continue;
                 VolumeSeekBarPreference volumePreference = createVolumeSeekBarPreference(
-                        groupId, volumeItem.getUsage(), volumeItem.getIcon(),
+                        stream, volumeItem.getIcon(),
                         volumeItem.getMuteIcon(), volumeItem.getTitle());
-                setClickableWhileDisabled(volumePreference, /* clickable= */ true, p -> {
-                    if (hasUserRestrictionByDpm(getContext(), DISALLOW_ADJUST_VOLUME)) {
-                        showActionDisabledByAdminDialog();
-                    } else {
-                        Toast.makeText(getContext(),
-                                getContext().getString(R.string.action_unavailable),
-                                Toast.LENGTH_LONG).show();
-                    }
-                });
                 mVolumePreferences.add(volumePreference);
             }
-            mCarAudioManager.registerCarVolumeCallback(mVolumeChangeCallback);
         }
+        // Initialize volume state change receivers.
+        initVolumeStateChangeReceivers();
+    }
+
+    private void cleanUpVolumePreferences() {
+        mVolumePreferences.clear();
+    }
+
+    private void initializeUsageToStreamMap() {
+        // Creating a mapping for usage to streams here.
+        mUsageToStreamMap.put(AudioAttributes.USAGE_MEDIA, AudioManager.STREAM_MUSIC);
+    }
+
+    private void initVolumeStateChangeReceivers() {
+        final IntentFilter filter = new IntentFilter();
+        filter.addAction(AudioManager.VOLUME_CHANGED_ACTION);
+        filter.addAction(AudioManager.STREAM_MUTE_CHANGED_ACTION);
+        mVolumeStateChangeListener = new VolumeStateChangeListener();
+        mContext.registerReceiver(mVolumeStateChangeListener, filter);
     }
 
     @Override
@@ -142,11 +124,16 @@ public class VolumeSettingsPreferenceController extends PreferenceController<Pre
         return PreferenceGroup.class;
     }
 
-    /** Disconnect from car on destroy. */
     @Override
     protected void onDestroyInternal() {
-        mCar.disconnect();
-        cleanupAudioManager();
+        unregisterReceiver();
+    }
+
+    private void unregisterReceiver() {
+        if (mVolumeStateChangeListener != null) {
+            mContext.unregisterReceiver(mVolumeStateChangeListener);
+            mVolumeStateChangeListener = null;
+        }
     }
 
     @Override
@@ -154,115 +141,6 @@ public class VolumeSettingsPreferenceController extends PreferenceController<Pre
         for (SeekBarPreference preference : mVolumePreferences) {
             preferenceGroup.addPreference(preference);
         }
-    }
-
-    /**
-     * The resource which lists the car volume resources associated with the various usage enums.
-     */
-    @XmlRes
-    @VisibleForTesting
-    int carVolumeItemsXml() {
-        return R.xml.car_volume_items;
-    }
-
-    private VolumeSeekBarPreference createVolumeSeekBarPreference(
-            int volumeGroupId, int usage, @DrawableRes int primaryIconResId,
-            @DrawableRes int secondaryIconResId, @StringRes int titleId) {
-        VolumeSeekBarPreference preference = new VolumeSeekBarPreference(getContext());
-        preference.setTitle(getContext().getString(titleId));
-        preference.setUnMutedIcon(getContext().getDrawable(primaryIconResId));
-        preference.getUnMutedIcon().setTintList(
-                getContext().getColorStateList(R.color.icon_color_default));
-        preference.setMutedIcon(getContext().getDrawable(secondaryIconResId));
-        preference.getMutedIcon().setTintList(
-                getContext().getColorStateList(R.color.icon_color_default));
-        try {
-            preference.setValue(mCarAudioManager.getGroupVolume(volumeGroupId));
-            preference.setMin(mCarAudioManager.getGroupMinVolume(volumeGroupId));
-            preference.setMax(mCarAudioManager.getGroupMaxVolume(volumeGroupId));
-            preference.setIsMuted(isGroupMuted(volumeGroupId));
-        } catch (CarNotConnectedException e) {
-            LOG.e("Car is not connected!", e);
-        }
-        preference.setContinuousUpdate(true);
-        preference.setShowSeekBarValue(false);
-        Bundle bundle = preference.getExtras();
-        bundle.putInt(VOLUME_GROUP_KEY, volumeGroupId);
-        bundle.putInt(VOLUME_USAGE_KEY, usage);
-        preference.setOnPreferenceChangeListener((pref, newValue) -> {
-            int prefGroup = pref.getExtras().getInt(VOLUME_GROUP_KEY);
-            int prefUsage = pref.getExtras().getInt(VOLUME_USAGE_KEY);
-            int newVolume = (Integer) newValue;
-            setGroupVolume(prefGroup, newVolume);
-            mRingtoneManager.playAudioFeedback(prefGroup, prefUsage);
-            return true;
-        });
-        return preference;
-    }
-
-    private boolean isGroupMuted(int volumeGroupId) {
-        if (!mCarAudioManager.isAudioFeatureEnabled(AUDIO_FEATURE_VOLUME_GROUP_MUTING)) {
-            return false;
-        }
-        return mCarAudioManager.isVolumeGroupMuted(PRIMARY_AUDIO_ZONE, volumeGroupId);
-    }
-
-    private void updateVolumeAndMute(int zoneId, int groupId) {
-        // Settings only handles primary zone changes
-        if (zoneId != PRIMARY_AUDIO_ZONE) {
-            return;
-        }
-        if (mCarAudioManager != null) {
-
-            boolean isMuted = isGroupMuted(groupId);
-            int value = mCarAudioManager.getGroupVolume(groupId);
-
-            for (VolumeSeekBarPreference volumePreference : mVolumePreferences) {
-                Bundle extras = volumePreference.getExtras();
-                if (extras.getInt(VOLUME_GROUP_KEY) == groupId) {
-                    if (volumePreference.isMuted() != isMuted
-                            || value != volumePreference.getValue()) {
-                        mUiHandler.post(() -> {
-                            volumePreference.setIsMuted(isMuted);
-                            volumePreference.setValue(value);
-                        });
-                    }
-                    break;
-                }
-            }
-        }
-    }
-
-    private void setGroupVolume(int volumeGroupId, int newVolume) {
-        try {
-            mCarAudioManager.setGroupVolume(volumeGroupId, newVolume, /* flags= */ 0);
-        } catch (CarNotConnectedException e) {
-            LOG.w("Ignoring volume change event because the car isn't connected", e);
-        }
-    }
-
-    private void cleanupAudioManager() {
-        cleanUpVolumePreferences();
-        mCarAudioManager.unregisterCarVolumeCallback(mVolumeChangeCallback);
-        mCarAudioManager = null;
-    }
-
-    private void cleanUpVolumePreferences() {
-        mRingtoneManager.stopCurrentRingtone();
-        mVolumePreferences.clear();
-    }
-
-    private VolumeItem getVolumeItemForUsages(int[] usages) {
-        int rank = Integer.MAX_VALUE;
-        VolumeItem result = null;
-        for (int usage : usages) {
-            VolumeItem volumeItem = mVolumeItems.get(usage);
-            if (volumeItem.getRank() < rank) {
-                rank = volumeItem.getRank();
-                result = volumeItem;
-            }
-        }
-        return result;
     }
 
     @Override
@@ -274,10 +152,84 @@ public class VolumeSettingsPreferenceController extends PreferenceController<Pre
         return AVAILABLE;
     }
 
-    private void showActionDisabledByAdminDialog() {
-        getFragmentController().showDialog(
-                EnterpriseUtils.getActionDisabledByAdminDialog(getContext(),
-                        DISALLOW_ADJUST_VOLUME),
-                DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG);
+    /**
+     * The resource which lists the volume resources.
+     */
+    @XmlRes
+    @VisibleForTesting
+    int carVolumeItemsXml() {
+        return R.xml.car_volume_items;
+    }
+
+    private VolumeSeekBarPreference createVolumeSeekBarPreference(
+            int stream, @DrawableRes int primaryIconResId,
+            @DrawableRes int secondaryIconResId, @StringRes int titleId) {
+        VolumeSeekBarPreference preference = new VolumeSeekBarPreference(getContext());
+        preference.setTitle(getContext().getString(titleId));
+        preference.setUnMutedIcon(getContext().getDrawable(primaryIconResId));
+        preference.getUnMutedIcon().setTintList(
+                getContext().getColorStateList(R.color.icon_color_default));
+        preference.setMutedIcon(getContext().getDrawable(secondaryIconResId));
+        preference.getMutedIcon().setTintList(
+                getContext().getColorStateList(R.color.icon_color_default));
+
+        preference.setValue(mAudioManager.getStreamVolume(stream));
+        preference.setMin(mAudioManager.getStreamMinVolumeInt(stream));
+        preference.setMax(mAudioManager.getStreamMaxVolume(stream));
+        preference.setIsMuted(mAudioManager.isStreamMute(stream));
+
+        preference.setContinuousUpdate(true);
+        preference.setShowSeekBarValue(false);
+        Bundle bundle = preference.getExtras();
+        bundle.putInt(VOLUME_STREAM_KEY, stream);
+        preference.setOnPreferenceChangeListener((pref, newValue) -> {
+            int prefStream = pref.getExtras().getInt(VOLUME_STREAM_KEY);
+            int newVolume = (Integer) newValue;
+            int currentVolume = mAudioManager.getStreamVolume(stream);
+            if (newVolume != currentVolume) {
+                mAudioManager.setStreamVolume(prefStream, newVolume, /* flags= */ 0);
+            }
+            return true;
+        });
+        return preference;
+    }
+
+    private class VolumeStateChangeListener extends BroadcastReceiver {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            final String action = intent.getAction();
+            if (action.equals(AudioManager.VOLUME_CHANGED_ACTION)
+                    || action.equals(AudioManager.STREAM_MUTE_CHANGED_ACTION)) {
+                final int stream =
+                  intent.getIntExtra(AudioManager.EXTRA_VOLUME_STREAM_TYPE, INVALID_STREAM_TYPE);
+                updateVolumeAndMute(stream);
+            }
+        }
+    }
+
+    /**
+     * Handles the volume levels and mute/unmute cases of the stream passed.
+     */
+    private void updateVolumeAndMute(int stream) {
+        if (stream == INVALID_STREAM_TYPE) return;
+
+        if (mAudioManager != null) {
+            boolean isMuted = mAudioManager.isStreamMute(stream);
+            int value = mAudioManager.getStreamVolume(stream);
+
+            for (VolumeSeekBarPreference volumePreference : mVolumePreferences) {
+                Bundle extras = volumePreference.getExtras();
+                if (extras.getInt(VOLUME_STREAM_KEY) == stream) {
+                    if (volumePreference.isMuted() != isMuted
+                            || value != volumePreference.getValue()) {
+                        mUiHandler.post(() -> {
+                            volumePreference.setIsMuted(isMuted);
+                            volumePreference.setValue(value);
+                        });
+                    }
+                    break;
+                }
+            }
+        }
     }
 }
