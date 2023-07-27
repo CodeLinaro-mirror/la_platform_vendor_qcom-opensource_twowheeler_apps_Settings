@@ -109,6 +109,9 @@ public class VolumeSettingsPreferenceController extends PreferenceController<Pre
     private void initializeUsageToStreamMap() {
         // Creating a mapping for usage to streams here.
         mUsageToStreamMap.put(AudioAttributes.USAGE_MEDIA, AudioManager.STREAM_MUSIC);
+        mUsageToStreamMap.put(AudioAttributes.USAGE_NOTIFICATION, AudioManager.STREAM_NOTIFICATION);
+        mUsageToStreamMap.put(AudioAttributes.USAGE_VOICE_COMMUNICATION,
+                AudioManager.STREAM_VOICE_CALL );
     }
 
     private void initVolumeStateChangeReceivers() {
