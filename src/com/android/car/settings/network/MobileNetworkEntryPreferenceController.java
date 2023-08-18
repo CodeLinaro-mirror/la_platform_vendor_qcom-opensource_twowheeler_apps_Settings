@@ -41,10 +41,11 @@ import androidx.annotation.CallSuper;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
+import com.android.car.settings.common.PowerPolicyListener;
 import com.android.car.settings.common.PreferenceController;
 import org.codelinaro.bike.ui.preference.CarUiTwoActionSwitchPreference;
 import com.android.settingslib.utils.StringUtil;
-import com.android.car.settings.common.PowerPolicyListener;
+import com.android.settingslib.WirelessUtils;
 
 import java.util.List;
 
@@ -61,6 +62,8 @@ public class MobileNetworkEntryPreferenceController extends
     private final int mSubscriptionId;
     final PowerPolicyListener mPowerPolicyListener;
     private boolean mIsPowerPolicyOn = true;
+    private Context mContext;
+
     private final ContentObserver mMobileDataChangeObserver = new ContentObserver(
             new Handler(Looper.getMainLooper())) {
         @Override
@@ -73,6 +76,7 @@ public class MobileNetworkEntryPreferenceController extends
     public MobileNetworkEntryPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
+        mContext = context;
         mUserManager = UserManager.get(context);
         mChangeListener = new SubscriptionsChangeListener(context, /* action= */ this);
         mSubscriptionManager = context.getSystemService(SubscriptionManager.class);
@@ -103,14 +107,16 @@ public class MobileNetworkEntryPreferenceController extends
     protected void updateState(CarUiTwoActionSwitchPreference preference) {
         List<SubscriptionInfo> subs = SubscriptionUtils.getAvailableSubscriptions(
                 mSubscriptionManager, mTelephonyManager);
-        preference.setEnabled(!subs.isEmpty());
         preference.setSummary(getSummary(subs));
-        getPreference().setSecondaryActionChecked(mTelephonyManager.isDataEnabled());
         if (!mIsPowerPolicyOn) {
             preference.setEnabled(false);
             preference.setSecondaryActionChecked(false);
+        } else {
+            // Enable Mobile Network if Airplane mode is OFF
+            preference.setEnabled(!subs.isEmpty() && !WirelessUtils.isAirplaneModeOn(mContext));
+            preference.setSecondaryActionChecked(mTelephonyManager.isDataEnabled() &&
+                !WirelessUtils.isAirplaneModeOn(mContext));
         }
-
     }
 
     @Override
