@@ -73,15 +73,25 @@ public class VolumeSettingsPreferenceController extends PreferenceController<Pre
     private AudioManager mAudioManager;
     private Context mContext;
     private VolumeStateChangeListener mVolumeStateChangeListener;
+    private final VolumeSettingsRingtoneManager mRingtoneManager;
 
     public VolumeSettingsPreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController, BikeUxRestrictions uxRestrictions) {
+            FragmentController fragmentController,BikeUxRestrictions uxRestrictions) {
+        this(context, preferenceKey, fragmentController, uxRestrictions,
+                new VolumeSettingsRingtoneManager(context));
+    }
+
+    @VisibleForTesting
+    public VolumeSettingsPreferenceController(Context context, String preferenceKey,
+            FragmentController fragmentController, BikeUxRestrictions uxRestrictions,
+            VolumeSettingsRingtoneManager ringtoneManager) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
 
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mContext = context;
         mUiHandler = new Handler(Looper.getMainLooper());
         mVolumeItems = VolumeItemParser.loadAudioUsageItems(context, carVolumeItemsXml());
+        mRingtoneManager = ringtoneManager;
         initializeUsageToStreamMap();
 
         if (mAudioManager != null) {
@@ -103,6 +113,7 @@ public class VolumeSettingsPreferenceController extends PreferenceController<Pre
     }
 
     private void cleanUpVolumePreferences() {
+        mRingtoneManager.stopCurrentRingtone();
         mVolumePreferences.clear();
     }
 
@@ -111,7 +122,7 @@ public class VolumeSettingsPreferenceController extends PreferenceController<Pre
         mUsageToStreamMap.put(AudioAttributes.USAGE_MEDIA, AudioManager.STREAM_MUSIC);
         mUsageToStreamMap.put(AudioAttributes.USAGE_NOTIFICATION, AudioManager.STREAM_NOTIFICATION);
         mUsageToStreamMap.put(AudioAttributes.USAGE_VOICE_COMMUNICATION,
-                AudioManager.STREAM_VOICE_CALL );
+                AudioManager.STREAM_VOICE_CALL);
     }
 
     private void initVolumeStateChangeReceivers() {
@@ -192,6 +203,7 @@ public class VolumeSettingsPreferenceController extends PreferenceController<Pre
             if (newVolume != currentVolume) {
                 mAudioManager.setStreamVolume(prefStream, newVolume, /* flags= */ 0);
             }
+            mRingtoneManager.playAudioFeedback(prefStream);
             return true;
         });
         return preference;
